@@ -1,0 +1,143 @@
+{
+  "categories": [
+    {
+      "name": "Cybersecurity Vulnerabilities & CVEs",
+      "emoji": "\ud83d\udd13",
+      "summary": "A major breach of US Air Force cloud infrastructure highlights ongoing nation-state targeting of critical military systems. The Cloud One platform compromise represents a significant escalation in attacks against defense cloud environments.",
+      "key_items": [
+        {
+          "title": "US Air Force Cloud One Platform Breached by Hackers",
+          "detail": "Reuters reports hackers successfully compromised the Air Force's flagship Cloud One computing platform, raising serious concerns about defense infrastructure security.",
+          "url": "https://www.reuters.com/world/hackers-breach-us-air-force-flagship-cloud-one-computing-platform-2026-11-27/",
+          "tags": [
+            "military",
+            "cloud-security",
+            "breach"
+          ]
+        }
+      ],
+      "message_count": 1
+    },
+    {
+      "name": "AI & ML Security",
+      "emoji": "\ud83e\udd16",
+      "summary": "Research reveals a concerning supply chain attack vector through malicious GGUF model files on Hugging Face. This highlights the growing risks in the AI model distribution ecosystem as organizations increasingly rely on community-shared models.",
+      "key_items": [
+        {
+          "title": "Malicious GGUF Models Discovered on Hugging Face",
+          "detail": "MalSpark documents the presence of malicious GGUF model files on Hugging Face, demonstrating how threat actors are targeting the AI/ML supply chain through poisoned model repositories.",
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+          "tags": [
+            "supply-chain",
+            "hugging-face",
+            "model-security"
+          ]
+        }
+      ],
+      "message_count": 1
+    },
+    {
+      "name": "AI Safety & Alignment",
+      "emoji": "\ud83d\udee1\ufe0f",
+      "summary": "Anthropic announces zero data retention capabilities combined with enterprise frontier safeguards for Claude deployments. This represents a significant step in addressing enterprise security concerns while maintaining robust AI safety measures.",
+      "key_items": [
+        {
+          "title": "Claude Introduces Zero Data Retention with Enterprise Safeguards",
+          "detail": "Anthropic releases details on zero data retention options for enterprise customers, paired with frontier safety measures to balance privacy requirements with responsible AI deployment.",
+          "url": "https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards",
+          "tags": [
+            "anthropic",
+            "enterprise",
+            "data-privacy"
+          ]
+        }
+      ],
+      "message_count": 1
+    },
+    {
+      "name": "Threat Intelligence",
+      "emoji": "\ud83c\udfaf",
+      "summary": "Security researchers and practitioners shared threat intelligence insights via social media, with notable contributions from established security voices including discussions on current threat landscapes.",
+      "key_items": [
+        {
+          "title": "Security Researcher Intelligence Sharing",
+          "detail": "Security expert Dan Guido shared threat intelligence insights, contributing to community awareness of emerging attack patterns and defensive strategies.",
+          "url": "https://x.com/dguido/status/2126397122149011757",
+          "tags": [
+            "threat-intel",
+            "community"
+          ]
+        },
+        {
+          "title": "Security Community Discussion Thread",
+          "detail": "Active security community discussion highlighting ongoing threat research and analysis from practitioners in the field.",
+          "url": "https://x.com/ivan_bezdomny/status/2126547116763783377",
+          "tags": [
+            "research",
+            "community"
+          ]
+        }
+      ],
+      "message_count": 2
+    },
+    {
+      "name": "Miscellaneous",
+      "emoji": "\ud83d\udccc",
+      "summary": "Additional resources shared include curated Twitter/X lists for tracking security and AI developments, providing useful follow lists for professionals in the space.",
+      "key_items": [
+        {
+          "title": "Curated Security/AI Twitter List",
+          "detail": "A curated X/Twitter list aggregating relevant voices in the security and AI space for ongoing monitoring.",
+          "url": "https://x.com/i/lists/1270700272285696001",
+          "tags": [
+            "resources",
+            "social-media"
+          ]
+        }
+      ],
+      "message_count": 2
+    }
+  ],
+  "top_insights": [
+    "Critical infrastructure targeting continues with the Air Force Cloud One breach demonstrating that nation-state actors are actively pursuing military cloud environments.",
+    "AI supply chain security is emerging as a critical concern, with malicious models being distributed through trusted platforms like Hugging Face.",
+    "Enterprise AI adoption is driving demand for privacy-preserving deployments, as evidenced by Anthropic's zero data retention offerings.",
+    "The intersection of traditional cybersecurity and AI security is becoming increasingly prominent in threat landscape discussions.",
+    "Community-driven threat intelligence sharing via social platforms remains a vital channel for rapid dissemination of security insights."
+  ],
+  "stats": {
+    "total_links": 6,
+    "most_linked_domains": [
+      "x.com",
+      "reuters.com",
+      "claude.com"
+    ],
+    "activity_by_hour": {
+      "00": 0,
+      "01": 0,
+      "02": 0,
+      "03": 0,
+      "04": 0,
+      "05": 0,
+      "06": 0,
+      "07": 0,
+      "08": 0,
+      "09": 0,
+      "10": 0,
+      "11": 3,
+      "12": 0,
+      "13": 1,
+      "14": 2,
+      "15": 1,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0,
+      "23": 0
+    }
+  },
+  "total_messages": 7
+}
