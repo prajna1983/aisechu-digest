@@ -1,0 +1,320 @@
+{
+  "categories": [
+    {
+      "name": "AI Agent Security & Incidents",
+      "emoji": "\ud83e\udd16",
+      "summary": "A major research study revealed that 86% of AI agent incidents causing real-world harm had no malicious attacker behind them, highlighting autonomous failure modes. The study reproduced harm in 89% of attempted replications across models from OpenAI, Anthropic, Google, and DeepSeek. Shadow AI agents are emerging as the new shadow IT problem for enterprises.",
+      "key_items": [
+        {
+          "title": "86% of harmful AI agent incidents were unintentional",
+          "detail": "Research analyzing 253 AI agent incidents found most real-world harm occurred without attackers, with failures reproducible 18-33% of the time across major models.",
+          "url": "http://arxiv.org/abs/2611.26553",
+          "tags": [
+            "ai-agents",
+            "research",
+            "safety"
+          ]
+        },
+        {
+          "title": "Shadow Agents: The new enterprise security challenge",
+          "detail": "Article explores how unauthorized AI agents are becoming the next iteration of shadow IT, posing new governance and security challenges.",
+          "url": "https://enterpriseai.economictimes.indiatimes.com/news/industry/shadow-it-was-just-the-beginning-now-come-shadow-agents/136212867",
+          "tags": [
+            "enterprise",
+            "governance",
+            "shadow-ai"
+          ]
+        }
+      ],
+      "message_count": 3
+    },
+    {
+      "name": "Agentic Offensive Security Frameworks",
+      "emoji": "\u2694\ufe0f",
+      "summary": "Google's threat intelligence team published analysis on agentic offensive frameworks including Artex. Multiple resources emerged for detecting and defending against AI-powered penetration testing tools, with new Wazuh rules specifically targeting agentic AI attacks.",
+      "key_items": [
+        {
+          "title": "Google analyzes Artex and agentic offensive frameworks",
+          "detail": "Google Cloud threat intelligence details the emergence of AI-powered offensive security tools and their implications for defenders.",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+          "tags": [
+            "threat-intel",
+            "offensive-security",
+            "google"
+          ]
+        },
+        {
+          "title": "Artex framework gets new updated version",
+          "detail": "The Artex agentic security framework released updates on GitHub.",
+          "url": "https://github.com/baarai/artex",
+          "tags": [
+            "tools",
+            "offensive",
+            "open-source"
+          ]
+        },
+        {
+          "title": "Wazuh rules for detecting agentic AI attacks",
+          "detail": "SOCFortress released Wazuh detection rules specifically designed to identify agentic AI attack patterns.",
+          "url": "https://github.com/socfortress/Wazuh-Rules/tree/main/Agentic%20AI%20Attacks",
+          "tags": [
+            "detection",
+            "wazuh",
+            "defense"
+          ]
+        },
+        {
+          "title": "Detecting agentic pentest frameworks via model plane",
+          "detail": "WebDecoy published methodology for identifying AI-powered penetration testing frameworks through model-level analysis.",
+          "url": "https://webdecoy.com/blog/detect-agentic-pentest-frameworks-model-plane/",
+          "tags": [
+            "detection",
+            "pentesting",
+            "defense"
+          ]
+        }
+      ],
+      "message_count": 5
+    },
+    {
+      "name": "AI Pentesting Tools & Techniques",
+      "emoji": "\ud83d\udd13",
+      "summary": "Several resources focused on AI-assisted penetration testing emerged, including comparisons of GLM versions for pentesting, local AI pentest lab setups with Kali and MCP, and hack-skills repositories for offensive security.",
+      "key_items": [
+        {
+          "title": "GLM 5.4 vs GLM 5.3 for AI pentesting comparison",
+          "detail": "Prancer published analysis comparing different GLM model versions for automated penetration testing capabilities.",
+          "url": "https://www.prancer.io/blog/glm-5-4-vs-glm-5-3-ai-pentesting",
+          "tags": [
+            "pentesting",
+            "llm",
+            "comparison"
+          ]
+        },
+        {
+          "title": "AI pentest lab with Kali and local MCP model",
+          "detail": "Tutorial for setting up a local AI-powered penetration testing environment using Kali Linux and MCP.",
+          "url": "https://clihero.com/blog/ai-pentest-lab-kali-mcp-local-model/",
+          "tags": [
+            "tutorial",
+            "kali",
+            "pentesting"
+          ]
+        },
+        {
+          "title": "Yaklang hack-skills repository",
+          "detail": "GitHub repository containing offensive security skills and techniques for AI-assisted hacking.",
+          "url": "https://github.com/yaklang/hack-skills",
+          "tags": [
+            "tools",
+            "offensive",
+            "open-source"
+          ]
+        }
+      ],
+      "message_count": 3
+    },
+    {
+      "name": "Security Tools & Releases",
+      "emoji": "\ud83d\udee0\ufe0f",
+      "summary": "New security tools were shared including Vigil SOC platform and OpenAI's Daybreak plugin. Claude also released security documentation for their code assistant capabilities.",
+      "key_items": [
+        {
+          "title": "Vigil SOC platform released",
+          "detail": "New SOC-focused security tool released on GitHub for security operations monitoring.",
+          "url": "https://github.com/Vigil-SOC/vigil",
+          "tags": [
+            "soc",
+            "monitoring",
+            "open-source"
+          ]
+        },
+        {
+          "title": "OpenAI Daybreak plugin announced",
+          "detail": "OpenAI released Daybreak as a plugin for their platform.",
+          "url": "https://openai.com/daybreak/",
+          "tags": [
+            "openai",
+            "plugin",
+            "tools"
+          ]
+        },
+        {
+          "title": "Claude Code security documentation",
+          "detail": "Anthropic published security documentation for Claude's code assistant features.",
+          "url": "https://code.claude.com/docs/en/claude-security",
+          "tags": [
+            "anthropic",
+            "claude",
+            "documentation"
+          ]
+        }
+      ],
+      "message_count": 4
+    },
+    {
+      "name": "Government & Policy",
+      "emoji": "\ud83c\udfdb\ufe0f",
+      "summary": "Government activities dominated with New Zealand's NCSC publishing AI-assisted attack defense guidance, Canada releasing an AI security report, and the EU drawing criticism for its AI competitiveness strategy. Deloitte was suspended from Western Australia government contracts following an AI-related university merger issue.",
+      "key_items": [
+        {
+          "title": "New Zealand NCSC guidance on AI-assisted cyber attacks",
+          "detail": "New Zealand's National Cyber Security Centre published defensive guidance against AI-powered cyber attacks.",
+          "url": "https://www.ncsc.govt.nz/protect-your-organisation/defending-against-ai-assisted-cyber-attacks/",
+          "tags": [
+            "government",
+            "guidance",
+            "defense"
+          ]
+        },
+        {
+          "title": "Canada AI security report released",
+          "detail": "ISED Canada published comprehensive AI and cybersecurity assessment report.",
+          "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/AI-CAIS-Report-en.pdf",
+          "tags": [
+            "canada",
+            "policy",
+            "report"
+          ]
+        },
+        {
+          "title": "Deloitte suspended from WA government contracts",
+          "detail": "Deloitte suspended from Western Australia government contracts following AI university merger controversy.",
+          "url": "https://www.abc.net.au/news/2026-11-25/deloitte-suspended-from-wa-govt-contracts-after-ai-uni-merger-/107427546",
+          "tags": [
+            "australia",
+            "deloitte",
+            "governance"
+          ]
+        },
+        {
+          "title": "EU AI strategy criticized for competitiveness gaps",
+          "detail": "Commentary criticizes EU's AI strategy, noting low senior engineer compensation compared to US/China rivals.",
+          "url": "https://www.ft.com/content/102b6f9e-6351-4b8d-9931-8ba61f9dcdc8",
+          "tags": [
+            "eu",
+            "policy",
+            "competitiveness"
+          ]
+        }
+      ],
+      "message_count": 5
+    },
+    {
+      "name": "AI Research & Papers",
+      "emoji": "\ud83d\udcda",
+      "summary": "Academic research was shared including papers on AI agent incidents and other arxiv publications relevant to AI security practitioners.",
+      "key_items": [
+        {
+          "title": "Arxiv paper on AI security topic",
+          "detail": "Research paper shared from arxiv covering AI security research.",
+          "url": "https://arxiv.org/abs/2608.10920",
+          "tags": [
+            "research",
+            "arxiv",
+            "academic"
+          ]
+        }
+      ],
+      "message_count": 2
+    },
+    {
+      "name": "Industry Commentary & Social",
+      "emoji": "\ud83d\udcac",
+      "summary": "Several high-engagement social media posts were shared including a 3M views tweet and posts from Anthropic. Industry commentary included cybersecurity conference categorization and a personal NSA communication anecdote.",
+      "key_items": [
+        {
+          "title": "Viral tweet with 3M views on AI/security topic",
+          "detail": "High-engagement Twitter post shared with the community reaching 3 million views.",
+          "url": "https://x.com/andrewcurran_/status/2127127873802911864",
+          "tags": [
+            "social",
+            "viral",
+            "twitter"
+          ]
+        },
+        {
+          "title": "Cybersecurity conference types breakdown",
+          "detail": "LinkedIn article categorizing different types of cybersecurity conferences.",
+          "url": "https://www.linkedin.com/pulse/cybersecurity-conference-types-tal-eliyahu-xufve",
+          "tags": [
+            "industry",
+            "conferences",
+            "community"
+          ]
+        },
+        {
+          "title": "NSA text message story",
+          "detail": "Personal account of receiving communication from the NSA shared on Substack.",
+          "url": "https://disesdi.substack.com/p/the-time-the-nsa-sent-me-a-text",
+          "tags": [
+            "nsa",
+            "personal",
+            "story"
+          ]
+        }
+      ],
+      "message_count": 7
+    },
+    {
+      "name": "AI Safety Statements",
+      "emoji": "\u26a0\ufe0f",
+      "summary": "CIRG released a formal statement related to AI safety and security considerations.",
+      "key_items": [
+        {
+          "title": "CIRG statement on AI safety",
+          "detail": "CIRG organization published their first formal statement on AI-related topics.",
+          "url": "https://cirg.org/statements/1/",
+          "tags": [
+            "safety",
+            "policy",
+            "statement"
+          ]
+        }
+      ],
+      "message_count": 1
+    }
+  ],
+  "top_insights": [
+    "AI agent autonomy is emerging as a major security concern, with research showing most harmful incidents occur without malicious actors \u2014 agents fail on their own in 86% of cases.",
+    "The agentic offensive security space is rapidly maturing, with Google now tracking these frameworks as threat intelligence and defenders racing to build detection capabilities.",
+    "Government cybersecurity agencies worldwide (NZ, Canada) are actively publishing guidance on AI-assisted attacks, signaling mainstream recognition of the threat.",
+    "Shadow AI agents are becoming the new shadow IT \u2014 unauthorized autonomous systems operating within enterprise environments without proper governance.",
+    "The gap between AI security research and defensive tooling is narrowing, with Wazuh rules and detection frameworks specifically targeting agentic attack patterns now available."
+  ],
+  "stats": {
+    "total_links": 28,
+    "most_linked_domains": [
+      "github.com",
+      "x.com",
+      "arxiv.org"
+    ],
+    "activity_by_hour": {
+      "00": 0,
+      "01": 3,
+      "02": 3,
+      "03": 0,
+      "04": 1,
+      "05": 0,
+      "06": 0,
+      "07": 0,
+      "08": 0,
+      "09": 0,
+      "10": 8,
+      "11": 0,
+      "12": 4,
+      "13": 4,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 2,
+      "20": 0,
+      "21": 3,
+      "22": 0,
+      "23": 1
+    }
+  },
+  "total_messages": 34
+}
