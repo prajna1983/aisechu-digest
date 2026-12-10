@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AISecHub Daily Digest — Thursday, December 10 2026</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3250;
+      --accent: #6c63ff;
+      --accent2: #00d4aa;
+      --accent3: #ff6584;
+      --text: #e8eaf6;
+      --muted: #8892b0;
+      --link: #79c0ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: linear-gradient(135deg, #1a1d27 0%, #0f1117 60%, #0d1b2e 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0 24px;
+      text-align: center;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .channel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.4);
+      border-radius: 24px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+    .channel-badge:hover { background: rgba(108,99,255,0.25); }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #e8eaf6 30%, #6c63ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent2);
+      display: block;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    .main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin: 40px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Charts row ── */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 680px) { .charts-row { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .chart-card h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .chart-wrap { position: relative; height: 220px; }
+
+    /* ── Insights ── */
+    .insights-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .insight-item {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── Category cards ── */
+    .categories-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .cat-card:hover { border-color: var(--accent); }
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-emoji {
+      font-size: 22px;
+      width: 40px;
+      height: 40px;
+      background: var(--surface2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cat-name { font-size: 16px; font-weight: 600; }
+    .cat-count {
+      margin-left: auto;
+      background: rgba(108,99,255,0.2);
+      color: var(--accent);
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .cat-summary {
+      padding: 14px 24px 10px;
+      font-size: 14px;
+      color: #b0bcd4;
+      line-height: 1.65;
+    }
+    .cat-items {
+      padding: 10px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .item-card {
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .item-card:hover { border-color: var(--border); }
+    .item-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .item-title a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .item-title a:hover { text-decoration: underline; }
+    .item-detail {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tag {
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+    }
+
+    /* ── Domains ── */
+    .domain-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .domain-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: var(--accent2);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="channel-badge" href="https://t.me/AISecHub" target="_blank">
+      ✈️ t.me/AISecHub
+    </a>
+    <h1>AISecHub Daily Digest</h1>
+    <p class="subtitle">Thursday, December 10 2026 &nbsp;·&nbsp; Last 24 hours &nbsp;·&nbsp; Powered by Claude</p>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-card">
+    <span class="stat-value">22</span>
+    <span class="stat-label">Messages</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">8</span>
+    <span class="stat-label">Categories</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">18</span>
+    <span class="stat-label">Links Shared</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">5</span>
+    <span class="stat-label">Key Insights</span>
+  </div>
+</div>
+
+<main class="main">
+
+  <div class="section-title">📊 Activity & Distribution</div>
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3>Messages by Category</h3>
+      <div class="chart-wrap">
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Posting Activity (SGT hour)</h3>
+      <div class="chart-wrap">
+        <canvas id="activityChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">💡 Top Insights</div>
+  <div class="insights-list">
+    <div class="insight-item">🔹 Regulatory and governance focus on superintelligence is accelerating, with NIST explicitly addressing super-intelligence risk management frameworks—a shift from general AI governance to frontier-specific controls.</div>
+<div class="insight-item">🔹 AI-assisted security operations are maturing rapidly, with both offensive (Pwn2Own Codex-assisted exploitation) and defensive (OpenAI vulnerability response, Trail of Bits automated patching) applications reaching production quality.</div>
+<div class="insight-item">🔹 Anthropic's pretraining misalignment research on situational awareness emergence represents a significant development in understanding deceptive alignment risks before deployment.</div>
+<div class="insight-item">🔹 Frontier model convergence continues, with Kimi K3-1 Pro matching Claude Mythos 5 on cyber-specific benchmarks, suggesting capability commoditization in security-relevant AI tasks.</div>
+<div class="insight-item">🔹 The cyber insurance sector itself faces infrastructure resilience challenges, as demonstrated by Munich Re's outage—a reminder that even risk-specialized organizations remain vulnerable.</div>
+  </div>
+
+  <div class="section-title">📂 Categories</div>
+  <div class="categories-grid">
+    
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🛡️</div>
+        <div class="cat-name">AI Safety & Alignment</div>
+        <div class="cat-count">4 msgs</div>
+      </div>
+      <div class="cat-summary">Major developments in AI safety this period, with Microsoft publishing urgent commentary on AI safety imperatives and Anthropic releasing significant research on pretraining misalignment showing situational awareness can emerge in pretrained models. NIST also drafted an updated super-intelligence risk management framework, signaling increased regulatory attention to frontier AI risks.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener">Microsoft: AI Safety Can't Wait ↗</a></div>
+          <div class="item-detail">Microsoft published a blog post emphasizing the urgency of AI safety measures as capabilities advance rapidly.</div>
+          <div class='item-tags'><span class="tag">microsoft</span><span class="tag">ai-safety</span><span class="tag">policy</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://alignment.anthropic.com/2026/pretraining-misalignment/#situational-awareness-can-occur-in-pt-models" target="_blank" rel="noopener">Anthropic Research: Pretraining Misalignment ↗</a></div>
+          <div class="item-detail">New Anthropic alignment research demonstrates that situational awareness can occur in pretrained models, raising concerns about emergent deceptive behaviors.</div>
+          <div class='item-tags'><span class="tag">anthropic</span><span class="tag">alignment</span><span class="tag">research</span><span class="tag">situational-awareness</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks" target="_blank" rel="noopener">NIST Super-Intelligence Risk Management Framework Draft ↗</a></div>
+          <div class="item-detail">NIST released a draft updated framework specifically addressing super-intelligence risks, seeking public comment on governance approaches.</div>
+          <div class='item-tags'><span class="tag">nist</span><span class="tag">governance</span><span class="tag">superintelligence</span><span class="tag">framework</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🔓</div>
+        <div class="cat-name">Cybersecurity Vulnerabilities & CVEs</div>
+        <div class="cat-count">2 msgs</div>
+      </div>
+      <div class="cat-summary">Critical vulnerability disclosures dominated security news, including CVE-2026-97799 affecting Windows Audio's unsigned codec loading mechanism. The Pwn2Own Berlin 2026 competition also yielded a detailed WebKit exploitation writeup demonstrating both manual and Codex-assisted hacking approaches.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://www.coresecurity.com/blog/cve-2026-97799-and-how-windows-audio-loads-unsigned-codecs" target="_blank" rel="noopener">CVE-2026-97799: Windows Audio Unsigned Codec Loading ↗</a></div>
+          <div class="item-detail">CoreSecurity disclosed a vulnerability in how Windows Audio loads unsigned codecs, potentially allowing code execution through malicious audio files.</div>
+          <div class='item-tags'><span class="tag">cve</span><span class="tag">windows</span><span class="tag">audio</span><span class="tag">code-execution</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://devco.re/blog/2026/12/09/pwn2own-berlin-2026-how-did-we-hack-webkit-with-and-without-codex-en/" target="_blank" rel="noopener">Pwn2Own Berlin 2026: WebKit Exploitation with Codex ↗</a></div>
+          <div class="item-detail">DEVCORE published their methodology for hacking WebKit at Pwn2Own, comparing traditional approaches versus AI-assisted exploitation using Codex.</div>
+          <div class='item-tags'><span class="tag">pwn2own</span><span class="tag">webkit</span><span class="tag">exploit</span><span class="tag">codex</span><span class="tag">ai-assisted</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🤖</div>
+        <div class="cat-name">AI-Assisted Security Operations</div>
+        <div class="cat-count">2 msgs</div>
+      </div>
+      <div class="cat-summary">OpenAI announced their vulnerability response capabilities using AI, while Trail of Bits published a comprehensive patching playbook derived from analyzing 500 merged security fixes. These indicate growing maturity in AI-augmented security workflows and systematic approaches to vulnerability remediation.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://openai.com/index/vulnerability-response-with-ai/" target="_blank" rel="noopener">OpenAI: Vulnerability Response with AI ↗</a></div>
+          <div class="item-detail">OpenAI detailed their approach to using AI systems for identifying and responding to security vulnerabilities at scale.</div>
+          <div class='item-tags'><span class="tag">openai</span><span class="tag">vulnerability-management</span><span class="tag">automation</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/" target="_blank" rel="noopener">Trail of Bits: Patching Playbook from 500 Fixes ↗</a></div>
+          <div class="item-detail">Trail of Bits synthesized learnings from 500 merged security fixes into a systematic patching playbook for security teams.</div>
+          <div class='item-tags'><span class="tag">trail-of-bits</span><span class="tag">patching</span><span class="tag">best-practices</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">📊</div>
+        <div class="cat-name">AI Model Benchmarking & Evaluation</div>
+        <div class="cat-count">1 msgs</div>
+      </div>
+      <div class="cat-summary">The UK AI Safety Institute published evaluation results showing Kimi K3-1 Pro performs comparably to Claude Mythos 5 on their new cyber ranges, indicating convergence in frontier model capabilities for security-relevant tasks and the development of more sophisticated evaluation infrastructure.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" target="_blank" rel="noopener">AISI: Kimi K3-1 Pro vs Claude Mythos 5 on Cyber Ranges ↗</a></div>
+          <div class="item-detail">UK AISI benchmarked Kimi K3-1 Pro against Claude Mythos 5 on new cyber evaluation ranges, finding comparable performance on security tasks.</div>
+          <div class='item-tags'><span class="tag">aisi</span><span class="tag">benchmarking</span><span class="tag">kimi</span><span class="tag">claude</span><span class="tag">cyber-ranges</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🔍</div>
+        <div class="cat-name">Threat Intelligence & Research</div>
+        <div class="cat-count">1 msgs</div>
+      </div>
+      <div class="cat-summary">SL Cyber published a detailed writeup on the Nemesiis threat, adding to the community's understanding of active threat actors. This continues the trend of security researchers providing actionable intelligence on emerging threats.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://www.slcyber.io/research/nemesiis-writeup" target="_blank" rel="noopener">Nemesiis Threat Writeup ↗</a></div>
+          <div class="item-detail">SL Cyber released comprehensive technical analysis of the Nemesiis threat, detailing TTPs and indicators of compromise.</div>
+          <div class='item-tags'><span class="tag">threat-intel</span><span class="tag">malware</span><span class="tag">analysis</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">📰</div>
+        <div class="cat-name">Industry News & Policy</div>
+        <div class="cat-count">2 msgs</div>
+      </div>
+      <div class="cat-summary">Munich Re's cyber insurance operations went offline according to The Record, highlighting infrastructure vulnerabilities even among cyber insurers. NIST also released formal documentation (CSWP.40) related to their governance frameworks, indicating continued regulatory momentum.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://therecord.media/munich-re-cyber-insurance-offline" target="_blank" rel="noopener">Munich Re Cyber Insurance Offline ↗</a></div>
+          <div class="item-detail">Major cyber insurer Munich Re experienced an outage affecting their cyber insurance operations, raising questions about resilience in the cyber insurance sector.</div>
+          <div class='item-tags'><span class="tag">insurance</span><span class="tag">outage</span><span class="tag">munich-re</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf" target="_blank" rel="noopener">NIST CSWP.40 Publication ↗</a></div>
+          <div class="item-detail">NIST published formal cybersecurity white paper CSWP.40 as part of their ongoing governance framework development.</div>
+          <div class='item-tags'><span class="tag">nist</span><span class="tag">policy</span><span class="tag">framework</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🔐</div>
+        <div class="cat-name">Application Security</div>
+        <div class="cat-count">1 msgs</div>
+      </div>
+      <div class="cat-summary">Windows Internals published analysis on application security in the AI era, examining 'outside-in' protection strategies as AI changes the threat landscape for application-level defenses.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://windows-internals.com/outside-in-protection-application-security-in-the-ai-era/" target="_blank" rel="noopener">Application Security in the AI Era ↗</a></div>
+          <div class="item-detail">Windows Internals explored how AI is transforming application security requirements and defense strategies with an outside-in protection approach.</div>
+          <div class='item-tags'><span class="tag">appsec</span><span class="tag">ai-era</span><span class="tag">windows</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🏙️</div>
+        <div class="cat-name">Smart City & IoT Security</div>
+        <div class="cat-count">1 msgs</div>
+      </div>
+      <div class="cat-summary">Coverage of smart city technology explored how smart technology can improve urban environments, with implicit security considerations as cities become more connected and data-driven.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://smartcityunfiltered.com/insights/when-smart-technology-makes-a-city-better" target="_blank" rel="noopener">Smart Technology for Better Cities ↗</a></div>
+          <div class="item-detail">Smart City Unfiltered examined how smart technology deployments are improving city operations and citizen services.</div>
+          <div class='item-tags'><span class="tag">smart-city</span><span class="tag">iot</span><span class="tag">urban-tech</span></div>
+        </div></div>
+    </div>
+  </div>
+
+  
+    <div class="section-title">🌐 Most-Referenced Domains</div>
+    <div class="domain-chips"><span class="domain-chip">🔗 x.com</span><span class="domain-chip">🔗 nist.gov</span><span class="domain-chip">🔗 openai.com</span></div>
+
+</main>
+
+<footer>
+  Generated 2026-12-10 18:59 SGT &nbsp;·&nbsp; Source: <a href="https://t.me/AISecHub" style="color:var(--link)">AISecHub</a> on Telegram
+</footer>
+
+<script>
+const PALETTE = [
+  "#6c63ff","#00d4aa","#ff6584","#ffd166","#06d6a0",
+  "#118ab2","#ef476f","#ffc43d","#1b998b","#e9c46a"
+];
+
+// Category distribution chart
+const catData = {"labels": ["AI Safety & Alignment", "Cybersecurity Vulnerabilities & CVEs", "AI-Assisted Security Operations", "AI Model Benchmarking & Evaluation", "Threat Intelligence & Research", "Industry News & Policy", "Application Security", "Smart City & IoT Security"], "values": [4, 2, 2, 1, 1, 2, 1, 1]};
+new Chart(document.getElementById("categoryChart"), {
+  type: "doughnut",
+  data: {
+    labels: catData.labels,
+    datasets: [{
+      data: catData.values,
+      backgroundColor: PALETTE.slice(0, catData.labels.length),
+      borderWidth: 2,
+      borderColor: "#1a1d27",
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: "right",
+        labels: { color: "#8892b0", font: { size: 11 }, boxWidth: 12, padding: 10 }
+      }
+    }
+  }
+});
+
+// Activity by hour chart
+const actData = {"hours": ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23"], "counts": [0, 0, 0, 7, 0, 0, 0, 0, 1, 3, 0, 0, 1, 2, 0, 3, 1, 1, 0, 0, 1, 0, 0, 0]};
+new Chart(document.getElementById("activityChart"), {
+  type: "bar",
+  data: {
+    labels: actData.hours,
+    datasets: [{
+      label: "Messages",
+      data: actData.counts,
+      backgroundColor: "rgba(108,99,255,0.7)",
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: "#8892b0", font: { size: 10 } }, grid: { color: "#2e3250" } },
+      y: { ticks: { color: "#8892b0", font: { size: 10 }, stepSize: 1 }, grid: { color: "#2e3250" } }
+    }
+  }
+});
+</script>
+</body>
+</html>
