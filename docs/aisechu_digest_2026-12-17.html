@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AISecHub Daily Digest — Thursday, December 17 2026</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3250;
+      --accent: #6c63ff;
+      --accent2: #00d4aa;
+      --accent3: #ff6584;
+      --text: #e8eaf6;
+      --muted: #8892b0;
+      --link: #79c0ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: linear-gradient(135deg, #1a1d27 0%, #0f1117 60%, #0d1b2e 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0 24px;
+      text-align: center;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .channel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.4);
+      border-radius: 24px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+    .channel-badge:hover { background: rgba(108,99,255,0.25); }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #e8eaf6 30%, #6c63ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent2);
+      display: block;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    .main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin: 40px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Charts row ── */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 680px) { .charts-row { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .chart-card h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .chart-wrap { position: relative; height: 220px; }
+
+    /* ── Insights ── */
+    .insights-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .insight-item {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── Category cards ── */
+    .categories-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .cat-card:hover { border-color: var(--accent); }
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-emoji {
+      font-size: 22px;
+      width: 40px;
+      height: 40px;
+      background: var(--surface2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cat-name { font-size: 16px; font-weight: 600; }
+    .cat-count {
+      margin-left: auto;
+      background: rgba(108,99,255,0.2);
+      color: var(--accent);
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .cat-summary {
+      padding: 14px 24px 10px;
+      font-size: 14px;
+      color: #b0bcd4;
+      line-height: 1.65;
+    }
+    .cat-items {
+      padding: 10px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .item-card {
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .item-card:hover { border-color: var(--border); }
+    .item-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .item-title a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .item-title a:hover { text-decoration: underline; }
+    .item-detail {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tag {
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+    }
+
+    /* ── Domains ── */
+    .domain-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .domain-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: var(--accent2);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="channel-badge" href="https://t.me/AISecHub" target="_blank">
+      ✈️ t.me/AISecHub
+    </a>
+    <h1>AISecHub Daily Digest</h1>
+    <p class="subtitle">Thursday, December 17 2026 &nbsp;·&nbsp; Last 24 hours &nbsp;·&nbsp; Powered by Claude</p>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-card">
+    <span class="stat-value">10</span>
+    <span class="stat-label">Messages</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">7</span>
+    <span class="stat-label">Categories</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">9</span>
+    <span class="stat-label">Links Shared</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">5</span>
+    <span class="stat-label">Key Insights</span>
+  </div>
+</div>
+
+<main class="main">
+
+  <div class="section-title">📊 Activity & Distribution</div>
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3>Messages by Category</h3>
+      <div class="chart-wrap">
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Posting Activity (SGT hour)</h3>
+      <div class="chart-wrap">
+        <canvas id="activityChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">💡 Top Insights</div>
+  <div class="insights-list">
+    <div class="insight-item">🔹 AI-generated malware is becoming a significant research focus, with large-scale studies analyzing thousands of samples to predict future threat landscapes.</div>
+<div class="insight-item">🔹 Major tech companies like Alibaba are open-sourcing AI safety tools, indicating guardrails are becoming standard infrastructure rather than afterthoughts.</div>
+<div class="insight-item">🔹 Malware sophistication is increasing dramatically—threat actors are now embedding custom programming languages to evade detection.</div>
+<div class="insight-item">🔹 Government cybersecurity frameworks continue to evolve globally, with Saudi Arabia's NCA releasing updated national standards.</div>
+<div class="insight-item">🔹 The intersection of AI and security research tooling is maturing, with intelligent agents being developed to augment human analyst workflows.</div>
+  </div>
+
+  <div class="section-title">📂 Categories</div>
+  <div class="categories-grid">
+    
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">📄</div>
+        <div class="cat-name">AI Research & Papers</div>
+        <div class="cat-count">2 msgs</div>
+      </div>
+      <div class="cat-summary">Academic research continues to flow with two new arXiv papers shared, indicating ongoing scholarly activity in AI-related topics. The papers suggest continued academic engagement with cutting-edge AI developments, though specific topics require deeper analysis of the PDFs themselves.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://arxiv.org/pdf/2612.18956" target="_blank" rel="noopener">arXiv Paper 2612.18956 ↗</a></div>
+          <div class="item-detail">New research paper published on arXiv, shared mid-day for community review and discussion.</div>
+          <div class='item-tags'><span class="tag">research</span><span class="tag">arxiv</span><span class="tag">AI</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://arxiv.org/pdf/2612.23238v1" target="_blank" rel="noopener">arXiv Paper 2612.23238v1 ↗</a></div>
+          <div class="item-detail">Latest arXiv preprint shared, contributing to the channel's focus on emerging AI research.</div>
+          <div class='item-tags'><span class="tag">research</span><span class="tag">arxiv</span><span class="tag">preprint</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🛡️</div>
+        <div class="cat-name">AI Safety & Guardrails</div>
+        <div class="cat-count">1 msgs</div>
+      </div>
+      <div class="cat-summary">Alibaba has released an open-source guardrail project on GitHub, signaling increased industry investment in AI safety tooling. This aligns with the growing trend of major tech companies contributing to responsible AI deployment infrastructure.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://github.com/alibaba/open-guardrail" target="_blank" rel="noopener">Alibaba Open Guardrail Release ↗</a></div>
+          <div class="item-detail">Alibaba releases open-source guardrail framework on GitHub for AI safety implementation.</div>
+          <div class='item-tags'><span class="tag">AI-safety</span><span class="tag">open-source</span><span class="tag">guardrails</span><span class="tag">Alibaba</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🦠</div>
+        <div class="cat-name">Threat Intelligence & Malware Analysis</div>
+        <div class="cat-count">2 msgs</div>
+      </div>
+      <div class="cat-summary">Significant malware research emerged this period, with Forescout analyzing 5,500 AI-generated malware samples revealing concerning trends in automated malicious code creation. Additionally, MalwareTech documented TunnelVX, a novel malware variant that ships with its own programming language—demonstrating increasing sophistication in threat actor tooling.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://www.forescout.com/research-labs/research-what-5500-ai-generated-malware-reveal-about-future-malicious-code/" target="_blank" rel="noopener">AI-Generated Malware Study: 5,500 Samples Analyzed ↗</a></div>
+          <div class="item-detail">Forescout research reveals patterns and future implications from analyzing thousands of AI-generated malware samples.</div>
+          <div class='item-tags'><span class="tag">malware</span><span class="tag">AI-threats</span><span class="tag">research</span><span class="tag">Forescout</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://malwaretech.com/2026/12/tunnelvx-when-malware-brings-its-own-programming-language.html" target="_blank" rel="noopener">TunnelVX: Malware with Custom Programming Language ↗</a></div>
+          <div class="item-detail">MalwareTech analysis of TunnelVX malware that embeds its own programming language, showing advanced evasion techniques.</div>
+          <div class='item-tags'><span class="tag">malware</span><span class="tag">analysis</span><span class="tag">evasion</span><span class="tag">MalwareTech</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🔧</div>
+        <div class="cat-name">Security Tools & Releases</div>
+        <div class="cat-count">1 msgs</div>
+      </div>
+      <div class="cat-summary">A new intelligent security research agent was shared from GitHub, designed to assist with RSI (security research intelligence) workflows. This reflects the growing trend of AI-augmented security tooling entering the practitioner ecosystem.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://github.com/momika233/RSI-Intelligent-Security-Research-Agent/" target="_blank" rel="noopener">RSI Intelligent Security Research Agent ↗</a></div>
+          <div class="item-detail">GitHub project offering an AI-powered agent for automating and enhancing security research workflows.</div>
+          <div class='item-tags'><span class="tag">tool</span><span class="tag">AI-agent</span><span class="tag">security-research</span><span class="tag">automation</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">📋</div>
+        <div class="cat-name">Industry News & Policy</div>
+        <div class="cat-count">2 msgs</div>
+      </div>
+      <div class="cat-summary">Saudi Arabia's National Cybersecurity Authority (NCA) released an updated NCS-2 policy document, indicating continued governmental focus on national cybersecurity frameworks. Additionally, a worldwide SIEM vendor assessment for 2026 was referenced, useful for security teams evaluating detection platforms.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://cdn.nca.gov.sa/api/public/cms/files/a97b87a7-6e9b-420b-b353-a2da2c0dedd0_NCS-2-en_13-12-2026-.pdf" target="_blank" rel="noopener">Saudi NCA NCS-2 Cybersecurity Framework ↗</a></div>
+          <div class="item-detail">Official cybersecurity policy document from Saudi Arabia's National Cybersecurity Authority, dated December 2026.</div>
+          <div class='item-tags'><span class="tag">policy</span><span class="tag">government</span><span class="tag">Saudi-Arabia</span><span class="tag">framework</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title">Worldwide SIEM 2026 Vendor Assessment</div>
+          <div class="item-detail">Reference to a comprehensive SIEM vendor evaluation report for 2026, aiding security teams in platform selection.</div>
+          <div class='item-tags'><span class="tag">SIEM</span><span class="tag">vendor-assessment</span><span class="tag">market-research</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🎯</div>
+        <div class="cat-name">Research Priorities & Strategy</div>
+        <div class="cat-count">1 msgs</div>
+      </div>
+      <div class="cat-summary">A blog post on research priorities was shared, potentially outlining strategic directions for AI or security research agendas. This type of content helps practitioners align their focus with emerging field priorities.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://evanjayconway.com/posts/2026/research-priorities/" target="_blank" rel="noopener">2026 Research Priorities Analysis ↗</a></div>
+          <div class="item-detail">Blog post discussing research priority areas, useful for aligning individual or organizational research directions.</div>
+          <div class='item-tags'><span class="tag">strategy</span><span class="tag">research</span><span class="tag">priorities</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">📌</div>
+        <div class="cat-name">Miscellaneous</div>
+        <div class="cat-count">1 msgs</div>
+      </div>
+      <div class="cat-summary">A brief attribution message was posted with no accompanying links or detailed content, likely a signature or brief acknowledgment.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title">Attribution Post</div>
+          <div class="item-detail">Brief post attributed to 'Prem N.' with no additional context or links provided.</div>
+          <div class='item-tags'><span class="tag">attribution</span><span class="tag">community</span></div>
+        </div></div>
+    </div>
+  </div>
+
+  
+    <div class="section-title">🌐 Most-Referenced Domains</div>
+    <div class="domain-chips"><span class="domain-chip">🔗 arxiv.org</span><span class="domain-chip">🔗 github.com</span><span class="domain-chip">🔗 forescout.com</span></div>
+
+</main>
+
+<footer>
+  Generated 2026-12-17 10:56 SGT &nbsp;·&nbsp; Source: <a href="https://t.me/AISecHub" style="color:var(--link)">AISecHub</a> on Telegram
+</footer>
+
+<script>
+const PALETTE = [
+  "#6c63ff","#00d4aa","#ff6584","#ffd166","#06d6a0",
+  "#118ab2","#ef476f","#ffc43d","#1b998b","#e9c46a"
+];
+
+// Category distribution chart
+const catData = {"labels": ["AI Research & Papers", "AI Safety & Guardrails", "Threat Intelligence & Malware Analysis", "Security Tools & Releases", "Industry News & Policy", "Research Priorities & Strategy", "Miscellaneous"], "values": [2, 1, 2, 1, 2, 1, 1]};
+new Chart(document.getElementById("categoryChart"), {
+  type: "doughnut",
+  data: {
+    labels: catData.labels,
+    datasets: [{
+      data: catData.values,
+      backgroundColor: PALETTE.slice(0, catData.labels.length),
+      borderWidth: 2,
+      borderColor: "#1a1d27",
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: "right",
+        labels: { color: "#8892b0", font: { size: 11 }, boxWidth: 12, padding: 10 }
+      }
+    }
+  }
+});
+
+// Activity by hour chart
+const actData = {"hours": ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23"], "counts": [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 1]};
+new Chart(document.getElementById("activityChart"), {
+  type: "bar",
+  data: {
+    labels: actData.hours,
+    datasets: [{
+      label: "Messages",
+      data: actData.counts,
+      backgroundColor: "rgba(108,99,255,0.7)",
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: "#8892b0", font: { size: 10 } }, grid: { color: "#2e3250" } },
+      y: { ticks: { color: "#8892b0", font: { size: 10 }, stepSize: 1 }, grid: { color: "#2e3250" } }
+    }
+  }
+});
+</script>
+</body>
+</html>
