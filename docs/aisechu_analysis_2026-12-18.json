@@ -1,0 +1,80 @@
+{
+  "categories": [
+    {
+      "name": "Threat Intelligence",
+      "emoji": "\ud83d\udd0d",
+      "summary": "New malware analysis reveals sophisticated evasion techniques involving custom programming languages. TunnelVX represents an emerging trend where threat actors develop proprietary scripting environments to evade detection and complicate reverse engineering efforts.",
+      "key_items": [
+        {
+          "title": "TunnelVX: Malware with Custom Programming Language",
+          "detail": "MalwareTech analysis of TunnelVX malware that ships with its own programming language, representing an advanced obfuscation and evasion technique that challenges traditional analysis methods.",
+          "url": "https://malwaretech.com/2026/12/tunnelvx-when-malware-brings-its-own-programming-language.html",
+          "tags": [
+            "malware",
+            "evasion",
+            "reverse-engineering",
+            "tunnelvx"
+          ]
+        }
+      ],
+      "message_count": 1
+    },
+    {
+      "name": "AI Research & Papers",
+      "emoji": "\ud83d\udcc4",
+      "summary": "New academic research published on arXiv contributes to the ongoing body of AI and machine learning literature. The paper adds to the growing repository of technical research relevant to the AI security community.",
+      "key_items": [
+        {
+          "title": "New arXiv Research Paper",
+          "detail": "Academic paper published on arXiv covering emerging research in AI/ML domains relevant to the security and AI practitioner community.",
+          "url": "https://arxiv.org/pdf/2612.23238v1",
+          "tags": [
+            "research",
+            "academic",
+            "arxiv"
+          ]
+        }
+      ],
+      "message_count": 1
+    }
+  ],
+  "top_insights": [
+    "Malware authors are increasingly investing in custom tooling, including proprietary programming languages, to evade detection and slow down incident response.",
+    "The convergence of academic AI research and practical security applications continues to be a key theme in the community.",
+    "Low message volume suggests a quieter news cycle, though the shared content maintains high technical relevance."
+  ],
+  "stats": {
+    "total_links": 2,
+    "most_linked_domains": [
+      "malwaretech.com",
+      "arxiv.org"
+    ],
+    "activity_by_hour": {
+      "00": 0,
+      "01": 0,
+      "02": 0,
+      "03": 0,
+      "04": 0,
+      "05": 0,
+      "06": 0,
+      "07": 0,
+      "08": 0,
+      "09": 0,
+      "10": 0,
+      "11": 0,
+      "12": 2,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0,
+      "23": 0
+    }
+  },
+  "total_messages": 2
+}
