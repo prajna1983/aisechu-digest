@@ -1,0 +1,303 @@
+{
+  "categories": [
+    {
+      "name": "AI Safety & Alignment",
+      "emoji": "\ud83d\udee1\ufe0f",
+      "summary": "Research continues on novel AI attack vectors and epistemic challenges. A paper on 'poisonless poisoning' explores data manipulation without traditional poisoning signatures, while discussion emerges around navigating the AI-driven information crisis and maintaining epistemic integrity in an age of synthetic content.",
+      "key_items": [
+        {
+          "title": "Poisonless Poisoning Attack Research",
+          "detail": "New research paper exploring data poisoning techniques that evade traditional detection methods by operating without conventional poisoning signatures.",
+          "url": "https://truthful.ai/pdfs/poisonless-poisoning.pdf",
+          "tags": [
+            "data-poisoning",
+            "adversarial-ml",
+            "research"
+          ]
+        },
+        {
+          "title": "Surviving the AI Epistemic Storm",
+          "detail": "Substack analysis on maintaining critical thinking and information literacy as AI-generated content proliferates across media channels.",
+          "url": "https://atoosatopia.substack.com/p/how-to-survive-the-ai-epistemic-storm",
+          "tags": [
+            "misinformation",
+            "ai-ethics",
+            "epistemic-security"
+          ]
+        },
+        {
+          "title": "Claude Exit Tool",
+          "detail": "GitHub project related to Claude AI system behavior and exit mechanisms, potentially relevant to AI control research.",
+          "url": "https://github.com/0xSero/claude-exit",
+          "tags": [
+            "claude",
+            "ai-tools",
+            "control"
+          ]
+        }
+      ],
+      "message_count": 3
+    },
+    {
+      "name": "Cybersecurity Vulnerabilities & CVEs",
+      "emoji": "\ud83d\udd13",
+      "summary": "Several critical vulnerability disclosures this period including a Google Messages RCS RCE, Moodle SSRF, and Lean web editor sandbox escape. Format-based vulnerabilities continue to be a recurring theme with multiple fixes required for single format issues.",
+      "key_items": [
+        {
+          "title": "Google Messages RCS Remote Code Execution",
+          "detail": "Detailed writeup of an RCE vulnerability in Google Messages' RCS implementation, highlighting risks in widely-deployed messaging infrastructure.",
+          "url": "https://towerofhanoi.it/writeups/google-messages-rcs-rce/",
+          "tags": [
+            "rce",
+            "mobile-security",
+            "google"
+          ]
+        },
+        {
+          "title": "Lean Web Editor Sandbox Escape",
+          "detail": "Trail of Bits publishes research on escaping the Lean theorem prover's web editor sandbox, relevant to formal verification tool security.",
+          "url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/",
+          "tags": [
+            "sandbox-escape",
+            "trail-of-bits",
+            "formal-verification"
+          ]
+        },
+        {
+          "title": "Moodle SSRF Vulnerability",
+          "detail": "Server-side request forgery vulnerability discovered in Moodle LMS, affecting educational institutions worldwide.",
+          "url": "https://scall0p.github.io/2026/12/22/moodle-ssrf.html",
+          "tags": [
+            "ssrf",
+            "moodle",
+            "web-security"
+          ]
+        },
+        {
+          "title": "One Format, Two Vulnerabilities, Four Fixes",
+          "detail": "Analysis of how a single file format led to multiple vulnerabilities requiring multiple patches, illustrating complexity in secure parsing.",
+          "url": "https://gkarchemsky.com/posts/one-format-two-vulnerabilities-four-fixes/",
+          "tags": [
+            "file-formats",
+            "parsing",
+            "vulnerability-research"
+          ]
+        }
+      ],
+      "message_count": 4
+    },
+    {
+      "name": "AI & ML Security Frameworks",
+      "emoji": "\ud83d\udccb",
+      "summary": "OWASP releases AIVSS v1.0, establishing a standardized scoring system for AI vulnerabilities. Additionally, the 'Unplug Model' white paper and methods documentation provide frameworks for understanding AI system dependencies and failure modes.",
+      "key_items": [
+        {
+          "title": "OWASP AI Vulnerability Scoring System v1.0",
+          "detail": "Official release of OWASP's AI-specific vulnerability scoring framework, providing standardized metrics for assessing AI system security risks.",
+          "url": "https://aivss.owasp.org/assets/OWASP-AIVSS-v1.0.pdf?v=20261221f",
+          "tags": [
+            "owasp",
+            "vulnerability-scoring",
+            "standards"
+          ]
+        },
+        {
+          "title": "Unplug Model White Paper",
+          "detail": "Comprehensive white paper documenting methodologies for AI model dependency analysis and controlled shutdown procedures.",
+          "url": "https://assets.contentstack.io/v3/assets/bltabe50a4554f8e97f/blt7adc1883058fbb63/unplug-model-white-paper",
+          "tags": [
+            "ai-governance",
+            "model-management",
+            "white-paper"
+          ]
+        },
+        {
+          "title": "Unplug Model Methods Note",
+          "detail": "Technical companion document providing implementation details for the Unplug Model framework.",
+          "url": "https://assets.contentstack.io/v3/assets/bltabe50a4554f8e97f/blt3ad89dd10c07f288/unplug-model-methods-note",
+          "tags": [
+            "methodology",
+            "ai-governance",
+            "technical-docs"
+          ]
+        }
+      ],
+      "message_count": 3
+    },
+    {
+      "name": "Security Tools & Releases",
+      "emoji": "\ud83d\udd27",
+      "summary": "New offensive and defensive security tooling released including Chicane for security testing, Seal from Workday for enterprise security, and an offensive security-focused browser. These tools reflect growing maturity in both red and blue team automation.",
+      "key_items": [
+        {
+          "title": "Chicane - Security Testing Framework",
+          "detail": "Manifold Security releases Chicane, a new security testing framework for identifying vulnerabilities in complex systems.",
+          "url": "https://github.com/manifold-security/chicane",
+          "tags": [
+            "security-testing",
+            "open-source",
+            "framework"
+          ]
+        },
+        {
+          "title": "Seal - Workday Security Tool",
+          "detail": "Workday open-sources Seal, an enterprise security tool for access management and security posture assessment.",
+          "url": "https://github.com/Workday/seal",
+          "tags": [
+            "enterprise-security",
+            "workday",
+            "open-source"
+          ]
+        },
+        {
+          "title": "Offsec Browser",
+          "detail": "Specialized browser designed for offensive security practitioners with built-in tools for penetration testing workflows.",
+          "url": "https://github.com/Gabson0x/offsec-browser",
+          "tags": [
+            "offensive-security",
+            "browser",
+            "pentesting"
+          ]
+        }
+      ],
+      "message_count": 3
+    },
+    {
+      "name": "Cryptography & Post-Quantum",
+      "emoji": "\ud83d\udd10",
+      "summary": "Meta engineering team details their accelerated migration to post-quantum cryptography, signaling enterprise urgency around quantum-resistant algorithms. This represents significant industry momentum toward PQC adoption ahead of cryptographically-relevant quantum computers.",
+      "key_items": [
+        {
+          "title": "Meta's Post-Quantum Cryptography Migration",
+          "detail": "Meta's engineering blog details their strategy and progress in migrating infrastructure to quantum-resistant cryptographic algorithms at scale.",
+          "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+          "tags": [
+            "post-quantum",
+            "meta",
+            "cryptography",
+            "enterprise"
+          ]
+        }
+      ],
+      "message_count": 1
+    },
+    {
+      "name": "Threat Intelligence & Incidents",
+      "emoji": "\u26a0\ufe0f",
+      "summary": "Disturbing escalation in threat actor behavior as an accused ShinyHunters hacker allegedly attempted to arrange the killing of a Google security researcher. This represents a concerning trend of physical world violence intersecting with cybercriminal activities.",
+      "key_items": [
+        {
+          "title": "ShinyHunters Hacker Allegedly Targeted Google Researcher",
+          "detail": "Wired reports that an accused member of the ShinyHunters hacking group allegedly attempted to have a Google security researcher killed, marking dangerous escalation.",
+          "url": "https://www.wired.com/story/accused-shinyhunters-hacker-allegedly-tried-to-have-a-google-researcher-killed/",
+          "tags": [
+            "shinyhunters",
+            "physical-security",
+            "threat-actors",
+            "google"
+          ]
+        }
+      ],
+      "message_count": 1
+    },
+    {
+      "name": "Industry Analysis & Due Diligence",
+      "emoji": "\ud83d\udcca",
+      "summary": "Resources for evaluating AI vendors and consulting firms emerge, with a database tracking AI-related failures among major consulting firms. RAND Corporation also contributes policy research relevant to AI governance and security decision-making.",
+      "key_items": [
+        {
+          "title": "Big Four AI Failure Database",
+          "detail": "Curated database of AI-related failures from major consulting firms, useful for vendor due diligence and risk assessment.",
+          "url": "https://bigfour.fail/categories/ai-related-failures",
+          "tags": [
+            "due-diligence",
+            "consulting",
+            "ai-failures",
+            "risk"
+          ]
+        },
+        {
+          "title": "RAND Corporation AI Research Report",
+          "detail": "New RAND research report on AI policy and security implications, providing data-driven analysis for decision makers.",
+          "url": "https://www.rand.org/pubs/research_reports/RRA5162-1.html",
+          "tags": [
+            "rand",
+            "policy",
+            "research"
+          ]
+        },
+        {
+          "title": "Apple Intelligence Knowledge Graph Analysis",
+          "detail": "Deep dive into Apple's personal knowledge graph implementation and its implications for user data and AI capabilities.",
+          "url": "https://8rank.ai/game/apple-intelligence-personal-knowledge-graph",
+          "tags": [
+            "apple",
+            "knowledge-graph",
+            "privacy"
+          ]
+        }
+      ],
+      "message_count": 3
+    },
+    {
+      "name": "AI Research & Papers",
+      "emoji": "\ud83d\udcc4",
+      "summary": "Academic research continues with publications on AI reliability and robustness. The SCIRP publication addresses AI research methodologies while contributing to the growing body of peer-reviewed AI security literature.",
+      "key_items": [
+        {
+          "title": "AIRR Research Paper",
+          "detail": "Peer-reviewed research paper on AI reliability and robustness published in SCIRP journal, addressing systematic approaches to AI system evaluation.",
+          "url": "https://content.scirp.org/pdf/airr_2970189.pdf",
+          "tags": [
+            "academic",
+            "reliability",
+            "peer-reviewed"
+          ]
+        }
+      ],
+      "message_count": 1
+    }
+  ],
+  "top_insights": [
+    "Post-quantum cryptography adoption is accelerating at enterprise scale, with Meta's public documentation of their migration strategy indicating industry-wide preparation for quantum threats.",
+    "The attempted physical harm of a security researcher by a threat actor represents a troubling escalation that may require the community to reassess personal security practices.",
+    "OWASP's release of AIVSS v1.0 marks a maturation milestone for AI security, providing the first standardized vulnerability scoring framework specific to AI/ML systems.",
+    "Sandbox escapes and format parsing vulnerabilities remain persistent themes, suggesting that isolation mechanisms and input handling continue to be underestimated attack surfaces.",
+    "The emergence of AI failure databases and due diligence tools indicates growing market demand for transparency in AI vendor risk assessment."
+  ],
+  "stats": {
+    "total_links": 19,
+    "most_linked_domains": [
+      "github.com",
+      "assets.contentstack.io",
+      "substack.com"
+    ],
+    "activity_by_hour": {
+      "00": 2,
+      "01": 2,
+      "02": 3,
+      "03": 1,
+      "04": 0,
+      "05": 0,
+      "06": 0,
+      "07": 0,
+      "08": 4,
+      "09": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 1,
+      "14": 0,
+      "15": 0,
+      "16": 1,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 1,
+      "21": 0,
+      "22": 2,
+      "23": 2
+    }
+  },
+  "total_messages": 20
+}

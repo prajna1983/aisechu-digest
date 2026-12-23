@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AISecHub Daily Digest — Wednesday, December 23 2026</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3250;
+      --accent: #6c63ff;
+      --accent2: #00d4aa;
+      --accent3: #ff6584;
+      --text: #e8eaf6;
+      --muted: #8892b0;
+      --link: #79c0ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: linear-gradient(135deg, #1a1d27 0%, #0f1117 60%, #0d1b2e 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0 24px;
+      text-align: center;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .channel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.4);
+      border-radius: 24px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+    .channel-badge:hover { background: rgba(108,99,255,0.25); }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #e8eaf6 30%, #6c63ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent2);
+      display: block;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    .main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin: 40px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Charts row ── */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 680px) { .charts-row { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .chart-card h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .chart-wrap { position: relative; height: 220px; }
+
+    /* ── Insights ── */
+    .insights-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .insight-item {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── Category cards ── */
+    .categories-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .cat-card:hover { border-color: var(--accent); }
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-emoji {
+      font-size: 22px;
+      width: 40px;
+      height: 40px;
+      background: var(--surface2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cat-name { font-size: 16px; font-weight: 600; }
+    .cat-count {
+      margin-left: auto;
+      background: rgba(108,99,255,0.2);
+      color: var(--accent);
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .cat-summary {
+      padding: 14px 24px 10px;
+      font-size: 14px;
+      color: #b0bcd4;
+      line-height: 1.65;
+    }
+    .cat-items {
+      padding: 10px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .item-card {
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .item-card:hover { border-color: var(--border); }
+    .item-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .item-title a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .item-title a:hover { text-decoration: underline; }
+    .item-detail {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tag {
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+    }
+
+    /* ── Domains ── */
+    .domain-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .domain-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: var(--accent2);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="channel-badge" href="https://t.me/AISecHub" target="_blank">
+      ✈️ t.me/AISecHub
+    </a>
+    <h1>AISecHub Daily Digest</h1>
+    <p class="subtitle">Wednesday, December 23 2026 &nbsp;·&nbsp; Last 24 hours &nbsp;·&nbsp; Powered by Claude</p>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-card">
+    <span class="stat-value">20</span>
+    <span class="stat-label">Messages</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">8</span>
+    <span class="stat-label">Categories</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">19</span>
+    <span class="stat-label">Links Shared</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">5</span>
+    <span class="stat-label">Key Insights</span>
+  </div>
+</div>
+
+<main class="main">
+
+  <div class="section-title">📊 Activity & Distribution</div>
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3>Messages by Category</h3>
+      <div class="chart-wrap">
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Posting Activity (SGT hour)</h3>
+      <div class="chart-wrap">
+        <canvas id="activityChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">💡 Top Insights</div>
+  <div class="insights-list">
+    <div class="insight-item">🔹 Post-quantum cryptography adoption is accelerating at enterprise scale, with Meta's public documentation of their migration strategy indicating industry-wide preparation for quantum threats.</div>
+<div class="insight-item">🔹 The attempted physical harm of a security researcher by a threat actor represents a troubling escalation that may require the community to reassess personal security practices.</div>
+<div class="insight-item">🔹 OWASP's release of AIVSS v1.0 marks a maturation milestone for AI security, providing the first standardized vulnerability scoring framework specific to AI/ML systems.</div>
+<div class="insight-item">🔹 Sandbox escapes and format parsing vulnerabilities remain persistent themes, suggesting that isolation mechanisms and input handling continue to be underestimated attack surfaces.</div>
+<div class="insight-item">🔹 The emergence of AI failure databases and due diligence tools indicates growing market demand for transparency in AI vendor risk assessment.</div>
+  </div>
+
+  <div class="section-title">📂 Categories</div>
+  <div class="categories-grid">
+    
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🛡️</div>
+        <div class="cat-name">AI Safety & Alignment</div>
+        <div class="cat-count">3 msgs</div>
+      </div>
+      <div class="cat-summary">Research continues on novel AI attack vectors and epistemic challenges. A paper on 'poisonless poisoning' explores data manipulation without traditional poisoning signatures, while discussion emerges around navigating the AI-driven information crisis and maintaining epistemic integrity in an age of synthetic content.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://truthful.ai/pdfs/poisonless-poisoning.pdf" target="_blank" rel="noopener">Poisonless Poisoning Attack Research ↗</a></div>
+          <div class="item-detail">New research paper exploring data poisoning techniques that evade traditional detection methods by operating without conventional poisoning signatures.</div>
+          <div class='item-tags'><span class="tag">data-poisoning</span><span class="tag">adversarial-ml</span><span class="tag">research</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://atoosatopia.substack.com/p/how-to-survive-the-ai-epistemic-storm" target="_blank" rel="noopener">Surviving the AI Epistemic Storm ↗</a></div>
+          <div class="item-detail">Substack analysis on maintaining critical thinking and information literacy as AI-generated content proliferates across media channels.</div>
+          <div class='item-tags'><span class="tag">misinformation</span><span class="tag">ai-ethics</span><span class="tag">epistemic-security</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://github.com/0xSero/claude-exit" target="_blank" rel="noopener">Claude Exit Tool ↗</a></div>
+          <div class="item-detail">GitHub project related to Claude AI system behavior and exit mechanisms, potentially relevant to AI control research.</div>
+          <div class='item-tags'><span class="tag">claude</span><span class="tag">ai-tools</span><span class="tag">control</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🔓</div>
+        <div class="cat-name">Cybersecurity Vulnerabilities & CVEs</div>
+        <div class="cat-count">4 msgs</div>
+      </div>
+      <div class="cat-summary">Several critical vulnerability disclosures this period including a Google Messages RCS RCE, Moodle SSRF, and Lean web editor sandbox escape. Format-based vulnerabilities continue to be a recurring theme with multiple fixes required for single format issues.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://towerofhanoi.it/writeups/google-messages-rcs-rce/" target="_blank" rel="noopener">Google Messages RCS Remote Code Execution ↗</a></div>
+          <div class="item-detail">Detailed writeup of an RCE vulnerability in Google Messages' RCS implementation, highlighting risks in widely-deployed messaging infrastructure.</div>
+          <div class='item-tags'><span class="tag">rce</span><span class="tag">mobile-security</span><span class="tag">google</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/" target="_blank" rel="noopener">Lean Web Editor Sandbox Escape ↗</a></div>
+          <div class="item-detail">Trail of Bits publishes research on escaping the Lean theorem prover's web editor sandbox, relevant to formal verification tool security.</div>
+          <div class='item-tags'><span class="tag">sandbox-escape</span><span class="tag">trail-of-bits</span><span class="tag">formal-verification</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://scall0p.github.io/2026/12/22/moodle-ssrf.html" target="_blank" rel="noopener">Moodle SSRF Vulnerability ↗</a></div>
+          <div class="item-detail">Server-side request forgery vulnerability discovered in Moodle LMS, affecting educational institutions worldwide.</div>
+          <div class='item-tags'><span class="tag">ssrf</span><span class="tag">moodle</span><span class="tag">web-security</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://gkarchemsky.com/posts/one-format-two-vulnerabilities-four-fixes/" target="_blank" rel="noopener">One Format, Two Vulnerabilities, Four Fixes ↗</a></div>
+          <div class="item-detail">Analysis of how a single file format led to multiple vulnerabilities requiring multiple patches, illustrating complexity in secure parsing.</div>
+          <div class='item-tags'><span class="tag">file-formats</span><span class="tag">parsing</span><span class="tag">vulnerability-research</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">📋</div>
+        <div class="cat-name">AI & ML Security Frameworks</div>
+        <div class="cat-count">3 msgs</div>
+      </div>
+      <div class="cat-summary">OWASP releases AIVSS v1.0, establishing a standardized scoring system for AI vulnerabilities. Additionally, the 'Unplug Model' white paper and methods documentation provide frameworks for understanding AI system dependencies and failure modes.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://aivss.owasp.org/assets/OWASP-AIVSS-v1.0.pdf?v=20261221f" target="_blank" rel="noopener">OWASP AI Vulnerability Scoring System v1.0 ↗</a></div>
+          <div class="item-detail">Official release of OWASP's AI-specific vulnerability scoring framework, providing standardized metrics for assessing AI system security risks.</div>
+          <div class='item-tags'><span class="tag">owasp</span><span class="tag">vulnerability-scoring</span><span class="tag">standards</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://assets.contentstack.io/v3/assets/bltabe50a4554f8e97f/blt7adc1883058fbb63/unplug-model-white-paper" target="_blank" rel="noopener">Unplug Model White Paper ↗</a></div>
+          <div class="item-detail">Comprehensive white paper documenting methodologies for AI model dependency analysis and controlled shutdown procedures.</div>
+          <div class='item-tags'><span class="tag">ai-governance</span><span class="tag">model-management</span><span class="tag">white-paper</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://assets.contentstack.io/v3/assets/bltabe50a4554f8e97f/blt3ad89dd10c07f288/unplug-model-methods-note" target="_blank" rel="noopener">Unplug Model Methods Note ↗</a></div>
+          <div class="item-detail">Technical companion document providing implementation details for the Unplug Model framework.</div>
+          <div class='item-tags'><span class="tag">methodology</span><span class="tag">ai-governance</span><span class="tag">technical-docs</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🔧</div>
+        <div class="cat-name">Security Tools & Releases</div>
+        <div class="cat-count">3 msgs</div>
+      </div>
+      <div class="cat-summary">New offensive and defensive security tooling released including Chicane for security testing, Seal from Workday for enterprise security, and an offensive security-focused browser. These tools reflect growing maturity in both red and blue team automation.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://github.com/manifold-security/chicane" target="_blank" rel="noopener">Chicane - Security Testing Framework ↗</a></div>
+          <div class="item-detail">Manifold Security releases Chicane, a new security testing framework for identifying vulnerabilities in complex systems.</div>
+          <div class='item-tags'><span class="tag">security-testing</span><span class="tag">open-source</span><span class="tag">framework</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://github.com/Workday/seal" target="_blank" rel="noopener">Seal - Workday Security Tool ↗</a></div>
+          <div class="item-detail">Workday open-sources Seal, an enterprise security tool for access management and security posture assessment.</div>
+          <div class='item-tags'><span class="tag">enterprise-security</span><span class="tag">workday</span><span class="tag">open-source</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://github.com/Gabson0x/offsec-browser" target="_blank" rel="noopener">Offsec Browser ↗</a></div>
+          <div class="item-detail">Specialized browser designed for offensive security practitioners with built-in tools for penetration testing workflows.</div>
+          <div class='item-tags'><span class="tag">offensive-security</span><span class="tag">browser</span><span class="tag">pentesting</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🔐</div>
+        <div class="cat-name">Cryptography & Post-Quantum</div>
+        <div class="cat-count">1 msgs</div>
+      </div>
+      <div class="cat-summary">Meta engineering team details their accelerated migration to post-quantum cryptography, signaling enterprise urgency around quantum-resistant algorithms. This represents significant industry momentum toward PQC adoption ahead of cryptographically-relevant quantum computers.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/" target="_blank" rel="noopener">Meta's Post-Quantum Cryptography Migration ↗</a></div>
+          <div class="item-detail">Meta's engineering blog details their strategy and progress in migrating infrastructure to quantum-resistant cryptographic algorithms at scale.</div>
+          <div class='item-tags'><span class="tag">post-quantum</span><span class="tag">meta</span><span class="tag">cryptography</span><span class="tag">enterprise</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">⚠️</div>
+        <div class="cat-name">Threat Intelligence & Incidents</div>
+        <div class="cat-count">1 msgs</div>
+      </div>
+      <div class="cat-summary">Disturbing escalation in threat actor behavior as an accused ShinyHunters hacker allegedly attempted to arrange the killing of a Google security researcher. This represents a concerning trend of physical world violence intersecting with cybercriminal activities.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://www.wired.com/story/accused-shinyhunters-hacker-allegedly-tried-to-have-a-google-researcher-killed/" target="_blank" rel="noopener">ShinyHunters Hacker Allegedly Targeted Google Researcher ↗</a></div>
+          <div class="item-detail">Wired reports that an accused member of the ShinyHunters hacking group allegedly attempted to have a Google security researcher killed, marking dangerous escalation.</div>
+          <div class='item-tags'><span class="tag">shinyhunters</span><span class="tag">physical-security</span><span class="tag">threat-actors</span><span class="tag">google</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">📊</div>
+        <div class="cat-name">Industry Analysis & Due Diligence</div>
+        <div class="cat-count">3 msgs</div>
+      </div>
+      <div class="cat-summary">Resources for evaluating AI vendors and consulting firms emerge, with a database tracking AI-related failures among major consulting firms. RAND Corporation also contributes policy research relevant to AI governance and security decision-making.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://bigfour.fail/categories/ai-related-failures" target="_blank" rel="noopener">Big Four AI Failure Database ↗</a></div>
+          <div class="item-detail">Curated database of AI-related failures from major consulting firms, useful for vendor due diligence and risk assessment.</div>
+          <div class='item-tags'><span class="tag">due-diligence</span><span class="tag">consulting</span><span class="tag">ai-failures</span><span class="tag">risk</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://www.rand.org/pubs/research_reports/RRA5162-1.html" target="_blank" rel="noopener">RAND Corporation AI Research Report ↗</a></div>
+          <div class="item-detail">New RAND research report on AI policy and security implications, providing data-driven analysis for decision makers.</div>
+          <div class='item-tags'><span class="tag">rand</span><span class="tag">policy</span><span class="tag">research</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://8rank.ai/game/apple-intelligence-personal-knowledge-graph" target="_blank" rel="noopener">Apple Intelligence Knowledge Graph Analysis ↗</a></div>
+          <div class="item-detail">Deep dive into Apple's personal knowledge graph implementation and its implications for user data and AI capabilities.</div>
+          <div class='item-tags'><span class="tag">apple</span><span class="tag">knowledge-graph</span><span class="tag">privacy</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">📄</div>
+        <div class="cat-name">AI Research & Papers</div>
+        <div class="cat-count">1 msgs</div>
+      </div>
+      <div class="cat-summary">Academic research continues with publications on AI reliability and robustness. The SCIRP publication addresses AI research methodologies while contributing to the growing body of peer-reviewed AI security literature.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://content.scirp.org/pdf/airr_2970189.pdf" target="_blank" rel="noopener">AIRR Research Paper ↗</a></div>
+          <div class="item-detail">Peer-reviewed research paper on AI reliability and robustness published in SCIRP journal, addressing systematic approaches to AI system evaluation.</div>
+          <div class='item-tags'><span class="tag">academic</span><span class="tag">reliability</span><span class="tag">peer-reviewed</span></div>
+        </div></div>
+    </div>
+  </div>
+
+  
+    <div class="section-title">🌐 Most-Referenced Domains</div>
+    <div class="domain-chips"><span class="domain-chip">🔗 github.com</span><span class="domain-chip">🔗 assets.contentstack.io</span><span class="domain-chip">🔗 substack.com</span></div>
+
+</main>
+
+<footer>
+  Generated 2026-12-23 11:01 SGT &nbsp;·&nbsp; Source: <a href="https://t.me/AISecHub" style="color:var(--link)">AISecHub</a> on Telegram
+</footer>
+
+<script>
+const PALETTE = [
+  "#6c63ff","#00d4aa","#ff6584","#ffd166","#06d6a0",
+  "#118ab2","#ef476f","#ffc43d","#1b998b","#e9c46a"
+];
+
+// Category distribution chart
+const catData = {"labels": ["AI Safety & Alignment", "Cybersecurity Vulnerabilities & CVEs", "AI & ML Security Frameworks", "Security Tools & Releases", "Cryptography & Post-Quantum", "Threat Intelligence & Incidents", "Industry Analysis & Due Diligence", "AI Research & Papers"], "values": [3, 4, 3, 3, 1, 1, 3, 1]};
+new Chart(document.getElementById("categoryChart"), {
+  type: "doughnut",
+  data: {
+    labels: catData.labels,
+    datasets: [{
+      data: catData.values,
+      backgroundColor: PALETTE.slice(0, catData.labels.length),
+      borderWidth: 2,
+      borderColor: "#1a1d27",
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: "right",
+        labels: { color: "#8892b0", font: { size: 11 }, boxWidth: 12, padding: 10 }
+      }
+    }
+  }
+});
+
+// Activity by hour chart
+const actData = {"hours": ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23"], "counts": [2, 2, 3, 1, 0, 0, 0, 0, 4, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 2, 2]};
+new Chart(document.getElementById("activityChart"), {
+  type: "bar",
+  data: {
+    labels: actData.hours,
+    datasets: [{
+      label: "Messages",
+      data: actData.counts,
+      backgroundColor: "rgba(108,99,255,0.7)",
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: "#8892b0", font: { size: 10 } }, grid: { color: "#2e3250" } },
+      y: { ticks: { color: "#8892b0", font: { size: 10 }, stepSize: 1 }, grid: { color: "#2e3250" } }
+    }
+  }
+});
+</script>
+</body>
+</html>
