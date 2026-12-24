@@ -1,0 +1,129 @@
+{
+  "categories": [
+    {
+      "name": "Cybersecurity Vulnerabilities & CVEs",
+      "emoji": "\ud83d\udd13",
+      "summary": "Security researchers disclosed multiple vulnerability findings this period, including a sandbox escape in the Lean web editor and a Server-Side Request Forgery (SSRF) vulnerability in Moodle. These discoveries highlight ongoing risks in web-based development environments and educational platforms that could be exploited for privilege escalation or internal network access.",
+      "key_items": [
+        {
+          "title": "Lean Web Editor Sandbox Escape",
+          "detail": "Trail of Bits published research detailing a method to escape the sandbox in the Lean theorem prover's web editor, potentially allowing arbitrary code execution.",
+          "url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/",
+          "tags": [
+            "sandbox-escape",
+            "web-security",
+            "trail-of-bits"
+          ]
+        },
+        {
+          "title": "Moodle SSRF Vulnerability",
+          "detail": "A new SSRF vulnerability was disclosed affecting Moodle, the popular open-source learning management system, which could allow attackers to make unauthorized server-side requests.",
+          "url": "https://scall0p.github.io/2026/12/22/moodle-ssrf.html",
+          "tags": [
+            "SSRF",
+            "moodle",
+            "web-vulnerability"
+          ]
+        }
+      ],
+      "message_count": 2
+    },
+    {
+      "name": "Security Tools & Releases",
+      "emoji": "\ud83d\udee0\ufe0f",
+      "summary": "Two notable open-source security tools were shared this period. Workday released Seal, while Tophant AI published AIBeat, expanding the toolkit available to security practitioners and AI security researchers.",
+      "key_items": [
+        {
+          "title": "Workday Seal Tool Release",
+          "detail": "Workday open-sourced Seal, a security-focused tool available on GitHub for the security community.",
+          "url": "https://github.com/Workday/seal",
+          "tags": [
+            "open-source",
+            "security-tool",
+            "workday"
+          ]
+        },
+        {
+          "title": "AIBeat by Tophant AI",
+          "detail": "Tophant AI released AIBeat, a new tool targeting the intersection of AI and security operations.",
+          "url": "https://github.com/tophant-ai/aibeat",
+          "tags": [
+            "AI-security",
+            "open-source",
+            "tooling"
+          ]
+        }
+      ],
+      "message_count": 2
+    },
+    {
+      "name": "Threat Intelligence",
+      "emoji": "\ud83c\udfaf",
+      "summary": "Resources for tracking active threats and authentication-based attacks were highlighted. A cyber incident tracker was shared alongside detailed research on Kerberos SPN-based attack techniques, providing defenders with actionable intelligence.",
+      "key_items": [
+        {
+          "title": "Cyber Incident Tracker Resource",
+          "detail": "A curated incident tracking dashboard was shared, providing an aggregated view of ongoing cyber incidents for situational awareness.",
+          "url": "https://nigelwalsh.com/cyber",
+          "tags": [
+            "incident-tracking",
+            "threat-intel",
+            "resource"
+          ]
+        },
+        {
+          "title": "Global Kerberos SPN Attack Analysis",
+          "detail": "Huntress published research on Kerberos Service Principal Name (SPN) attacks involving krbdsvc, detailing techniques used by threat actors targeting Active Directory environments.",
+          "url": "https://www.huntress.com/blog/global-kerberos-spn-krbdsvc?hnt=3s2djc3stlr5",
+          "tags": [
+            "kerberos",
+            "active-directory",
+            "huntress"
+          ]
+        }
+      ],
+      "message_count": 2
+    }
+  ],
+  "top_insights": [
+    "Web application security remains a focal point with sandbox escapes and SSRF vulnerabilities affecting development and educational platforms.",
+    "Open-source security tooling continues to expand, with both enterprise players (Workday) and AI-focused startups contributing new resources.",
+    "Active Directory and Kerberos-based attacks persist as a significant threat vector requiring ongoing defender attention.",
+    "The community is actively sharing threat intelligence resources and incident tracking tools to improve collective defense posture."
+  ],
+  "stats": {
+    "total_links": 6,
+    "most_linked_domains": [
+      "github.com",
+      "blog.trailofbits.com",
+      "huntress.com"
+    ],
+    "activity_by_hour": {
+      "00": 0,
+      "01": 0,
+      "02": 0,
+      "03": 0,
+      "04": 0,
+      "05": 0,
+      "06": 0,
+      "07": 0,
+      "08": 0,
+      "09": 0,
+      "10": 0,
+      "11": 0,
+      "12": 1,
+      "13": 1,
+      "14": 2,
+      "15": 0,
+      "16": 1,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0,
+      "23": 1
+    }
+  },
+  "total_messages": 6
+}
