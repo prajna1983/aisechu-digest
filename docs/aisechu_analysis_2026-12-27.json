@@ -1,0 +1,218 @@
+{
+  "categories": [
+    {
+      "name": "Cybersecurity Vulnerabilities & CVEs",
+      "emoji": "\ud83d\udd13",
+      "summary": "Security researchers continue to probe critical infrastructure components, with notable focus on EDR kernel driver vulnerabilities and binary format analysis tools. Tenable published new security research, while the oss-security mailing list highlighted ongoing vulnerability disclosures during the holiday period.",
+      "key_items": [
+        {
+          "title": "EDR Kernel Driver Vulnerability Hunting",
+          "detail": "White Knight Labs published research on finding bugs in EDR kernel drivers, emphasizing that attacking the security software itself can be more effective than bypassing it.",
+          "url": "https://whiteknightlabs.com/2026/12/11/hunting-for-vulnerabilities-in-edr-kernel-drivers-why-bypass-security-when-you-can-find-bugs-in-the-driver/",
+          "tags": [
+            "EDR",
+            "kernel-security",
+            "vulnerability-research"
+          ]
+        },
+        {
+          "title": "Tenable Security Research TRA-2026-53",
+          "detail": "New security advisory published by Tenable detailing vulnerability findings.",
+          "url": "https://www.tenable.com/security/research/tra-2026-53",
+          "tags": [
+            "vulnerability",
+            "advisory"
+          ]
+        },
+        {
+          "title": "OSS-Security Mailing List Disclosure",
+          "detail": "New vulnerability disclosure posted to the Openwall oss-security mailing list on Christmas Eve.",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+          "tags": [
+            "disclosure",
+            "open-source"
+          ]
+        }
+      ],
+      "message_count": 3
+    },
+    {
+      "name": "Security Tools & Releases",
+      "emoji": "\ud83d\udee0\ufe0f",
+      "summary": "New tooling releases focused on binary analysis and IP intelligence. BinQL extends CodeQL capabilities to binary formats, while IP address database resources were shared for network intelligence purposes.",
+      "key_items": [
+        {
+          "title": "BinQL: CodeQL Extension for Binary Formats",
+          "detail": "Thalium released BinQL, extending CodeQL's powerful static analysis capabilities to work directly with binary formats for vulnerability discovery.",
+          "url": "https://blog.thalium.re/posts/binql-a-codeql-extension-for-binary-formats/",
+          "tags": [
+            "static-analysis",
+            "binary-analysis",
+            "CodeQL"
+          ]
+        },
+        {
+          "title": "IP Address Databases Repository",
+          "detail": "GitHub repository aggregating IP address databases useful for threat intelligence and geolocation purposes.",
+          "url": "https://github.com/iplocate/ip-address-databases",
+          "tags": [
+            "threat-intel",
+            "IP-geolocation",
+            "OSINT"
+          ]
+        },
+        {
+          "title": "Stop-Artex-Against Tool",
+          "detail": "New security tool released on GitHub for defensive purposes.",
+          "url": "https://github.com/JoasASantos/Stop-Artex-Against",
+          "tags": [
+            "defense",
+            "tool"
+          ]
+        }
+      ],
+      "message_count": 3
+    },
+    {
+      "name": "AI Safety & Alignment",
+      "emoji": "\ud83d\udee1\ufe0f",
+      "summary": "OWASP released a secure agent playbook addressing the growing need for safety frameworks in autonomous AI systems. This aligns with broader industry efforts to establish guardrails for AI agent deployments in enterprise environments.",
+      "key_items": [
+        {
+          "title": "OWASP Secure Agent Playbook",
+          "detail": "OWASP published a comprehensive playbook for securing AI agents, providing actionable guidance for organizations deploying autonomous AI systems.",
+          "url": "https://github.com/OWASP/secure-agent-playbook",
+          "tags": [
+            "OWASP",
+            "AI-agents",
+            "security-framework"
+          ]
+        }
+      ],
+      "message_count": 1
+    },
+    {
+      "name": "Industry News & Policy",
+      "emoji": "\ud83d\udccb",
+      "summary": "Government cybersecurity bodies issued important communications, with Singapore's CSA Commissioner releasing an open letter warning organizational leaders about evolving cyber threats. ENISA also published draft technical advisory on defending against AI-enabled threats.",
+      "key_items": [
+        {
+          "title": "Singapore CSA Commissioner's Open Letter",
+          "detail": "The Commissioner of Cybersecurity issued a formal warning to Singapore organizational leaders regarding the current cyber threat landscape.",
+          "url": "https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/",
+          "tags": [
+            "government",
+            "Singapore",
+            "cyber-threat"
+          ]
+        },
+        {
+          "title": "ENISA Technical Advisory on AI Threats",
+          "detail": "European Union Agency for Cybersecurity released a draft technical advisory specifically addressing defense strategies against AI-enabled threats.",
+          "url": "https://www.enisa.europa.eu/sites/default/files/2026-12/ENISA_Technical_Advisory_Defending_Against_AI_Threats_draft.pdf",
+          "tags": [
+            "ENISA",
+            "EU",
+            "AI-threats",
+            "policy"
+          ]
+        }
+      ],
+      "message_count": 2
+    },
+    {
+      "name": "AI Research & Papers",
+      "emoji": "\ud83d\udcca",
+      "summary": "Epoch AI published analysis on the capability gap between laptop-runnable open models and larger systems, contributing to ongoing discussions about AI accessibility and democratization of AI capabilities.",
+      "key_items": [
+        {
+          "title": "Laptop Open Models ECI Gap Analysis",
+          "detail": "Epoch AI examined the effective compute gap between open models that can run on consumer hardware versus frontier systems.",
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+          "tags": [
+            "AI-capabilities",
+            "open-models",
+            "research"
+          ]
+        }
+      ],
+      "message_count": 1
+    },
+    {
+      "name": "Tutorials & Learning Resources",
+      "emoji": "\ud83c\udfa7",
+      "summary": "Curated lists of technology podcasts were shared, highlighting top AI and machine learning podcasts for 2026, providing valuable learning resources for practitioners staying current with industry developments.",
+      "key_items": [
+        {
+          "title": "Top 10 AI & ML Podcasts of 2026",
+          "detail": "Curated ranking of the best artificial intelligence and machine learning podcasts for staying informed on industry trends.",
+          "url": "https://awesometechnologypodcasts.com/sectors/artificial-intelligence",
+          "tags": [
+            "podcasts",
+            "learning",
+            "AI-ML"
+          ]
+        }
+      ],
+      "message_count": 2
+    },
+    {
+      "name": "Miscellaneous",
+      "emoji": "\ud83d\udccc",
+      "summary": "Channel promotion and research link shared from Calif.io regarding airdrop research.",
+      "key_items": [
+        {
+          "title": "Calif.io Airdrop Research",
+          "detail": "Research publication shared from Calif.io on airdrop-related topics.",
+          "url": "https://calif.io/research/airdrop",
+          "tags": [
+            "research"
+          ]
+        }
+      ],
+      "message_count": 2
+    }
+  ],
+  "top_insights": [
+    "Government cybersecurity agencies (Singapore CSA, ENISA) are increasingly focused on AI-enabled threats, signaling regulatory attention will intensify in 2027.",
+    "Security research continues targeting the security stack itself\u2014EDR drivers and kernel components represent high-value attack surfaces.",
+    "OWASP's secure agent playbook release indicates AI agent security is maturing from theoretical concern to practical framework.",
+    "Binary analysis tooling is evolving with CodeQL extensions, enabling more sophisticated automated vulnerability discovery in compiled code.",
+    "Holiday period activity shows continued vulnerability disclosure and research publication, suggesting year-round operational tempo in security community."
+  ],
+  "stats": {
+    "total_links": 14,
+    "most_linked_domains": [
+      "github.com",
+      "awesometechnologypodcasts.com",
+      "tenable.com"
+    ],
+    "activity_by_hour": {
+      "00": 0,
+      "01": 0,
+      "02": 1,
+      "03": 4,
+      "04": 0,
+      "05": 0,
+      "06": 0,
+      "07": 0,
+      "08": 0,
+      "09": 4,
+      "10": 2,
+      "11": 2,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 1,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 2,
+      "22": 0,
+      "23": 0
+    }
+  },
+  "total_messages": 17
+}
