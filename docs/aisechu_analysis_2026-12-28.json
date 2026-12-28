@@ -1,0 +1,191 @@
+{
+  "categories": [
+    {
+      "name": "Industry News & Policy",
+      "emoji": "\ud83d\udccb",
+      "summary": "Government cybersecurity authorities are actively communicating with organizational leaders about evolving threats. Singapore's Cyber Security Agency issued an open letter addressing cyber threats facing organizations, signaling heightened regulatory attention to enterprise security posture in the region.",
+      "key_items": [
+        {
+          "title": "Singapore CSA Issues Open Letter on Cyber Threats",
+          "detail": "The Commissioner of Cybersecurity released an open letter to organizational leaders in Singapore addressing current cyber threat landscape and expectations for security preparedness.",
+          "url": "https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/",
+          "tags": [
+            "government",
+            "singapore",
+            "policy"
+          ]
+        }
+      ],
+      "message_count": 1
+    },
+    {
+      "name": "AI Safety & Alignment",
+      "emoji": "\ud83d\udee1\ufe0f",
+      "summary": "European cybersecurity authorities are developing formal guidance on defending against AI-enabled threats. ENISA released a draft technical advisory specifically focused on AI threat defense, indicating growing institutional focus on adversarial AI countermeasures.",
+      "key_items": [
+        {
+          "title": "ENISA Draft Advisory on Defending Against AI Threats",
+          "detail": "The European Union Agency for Cybersecurity published a draft technical advisory providing guidance on defending organizations against AI-powered threats and attacks.",
+          "url": "https://www.enisa.europa.eu/sites/default/files/2026-12/ENISA_Technical_Advisory_Defending_Against_AI_Threats_draft.pdf",
+          "tags": [
+            "ENISA",
+            "AI-threats",
+            "defensive-guidance"
+          ]
+        }
+      ],
+      "message_count": 1
+    },
+    {
+      "name": "AI Research & Papers",
+      "emoji": "\ud83d\udcc4",
+      "summary": "New research continues to emerge from academic sources focusing on AI and machine learning advancements. An arXiv preprint was shared, contributing to the ongoing flow of technical research relevant to the AI security community.",
+      "key_items": [
+        {
+          "title": "New arXiv Research Paper",
+          "detail": "A research paper was shared from arXiv, the leading preprint server for technical AI and ML research.",
+          "url": "https://arxiv.org/abs/2612.27320",
+          "tags": [
+            "research",
+            "arxiv",
+            "AI"
+          ]
+        }
+      ],
+      "message_count": 1
+    },
+    {
+      "name": "Cybersecurity Vulnerabilities & CVEs",
+      "emoji": "\ud83d\udd13",
+      "summary": "Open-source security disclosures continue through established mailing lists. A vulnerability disclosure was shared via the oss-security mailing list on Openwall, a critical channel for coordinated vulnerability communication in the open-source ecosystem.",
+      "key_items": [
+        {
+          "title": "OSS-Security Mailing List Disclosure",
+          "detail": "A security disclosure was posted to the oss-security mailing list, a primary venue for open-source vulnerability coordination.",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+          "tags": [
+            "vulnerability",
+            "open-source",
+            "disclosure"
+          ]
+        }
+      ],
+      "message_count": 1
+    },
+    {
+      "name": "Security Tools & Releases",
+      "emoji": "\ud83d\udd27",
+      "summary": "Several GitHub repositories were shared featuring security-related tooling and resources. These include IP address databases for geolocation, an anti-threat tool, and a network interception utility, reflecting diverse tooling needs across offensive and defensive security operations.",
+      "key_items": [
+        {
+          "title": "IP Address Geolocation Databases",
+          "detail": "Repository containing IP address databases useful for threat intelligence, geolocation, and network analysis purposes.",
+          "url": "https://github.com/iplocate/ip-address-databases",
+          "tags": [
+            "IP-geolocation",
+            "threat-intel",
+            "database"
+          ]
+        },
+        {
+          "title": "Stop-Artex-Against Tool",
+          "detail": "A GitHub project focused on defensive countermeasures against specific threat activity.",
+          "url": "https://github.com/JoasASantos/Stop-Artex-Against",
+          "tags": [
+            "defensive-tool",
+            "countermeasures"
+          ]
+        },
+        {
+          "title": "Interceptor Network Tool",
+          "detail": "A network interception tool released by Hacker Valley Media for security testing and analysis.",
+          "url": "https://github.com/hacker-valley-media/interceptor",
+          "tags": [
+            "network-security",
+            "interception",
+            "testing"
+          ]
+        }
+      ],
+      "message_count": 3
+    },
+    {
+      "name": "Threat Intelligence",
+      "emoji": "\ud83c\udfaf",
+      "summary": "Analysis of emerging attack vectors targeting modern development platforms was shared. Research on 'Paperdoor' highlights security risks in vibe coding platforms, an emerging category of AI-assisted development environments that may introduce novel vulnerability classes.",
+      "key_items": [
+        {
+          "title": "Paperdoor: Vibe Coding Platform Security Risks",
+          "detail": "Blog post analyzing security vulnerabilities and attack vectors specific to vibe coding platforms, an emerging AI-assisted development paradigm.",
+          "url": "https://blog.claroc.io/paperdoor-vibe-coding-platforms/",
+          "tags": [
+            "AI-coding",
+            "vulnerability-research",
+            "emerging-threats"
+          ]
+        }
+      ],
+      "message_count": 1
+    },
+    {
+      "name": "Tutorials & Learning Resources",
+      "emoji": "\ud83d\udcda",
+      "summary": "Community resources for professional development in cybersecurity were shared. A roundup of top cybersecurity conference topics for 2026 provides practitioners with insight into trending themes and areas of focus for the coming year.",
+      "key_items": [
+        {
+          "title": "Top 10 Cybersecurity Conference Topics for 2026",
+          "detail": "Curated list of the most important cybersecurity conference themes and topics expected to dominate professional discussions in 2026.",
+          "url": "https://awesomecybersecurityconferences.com/blog/top-10-cybersecurity-conference-topics-2026",
+          "tags": [
+            "conferences",
+            "trends",
+            "professional-development"
+          ]
+        }
+      ],
+      "message_count": 1
+    }
+  ],
+  "top_insights": [
+    "Government agencies (CSA Singapore, ENISA) are actively issuing guidance on AI and cyber threats, signaling increased regulatory attention to organizational security preparedness.",
+    "AI-assisted development environments ('vibe coding platforms') are emerging as a new attack surface requiring dedicated security research and threat modeling.",
+    "The security tooling ecosystem continues to diversify with releases spanning IP intelligence, network interception, and defensive countermeasures.",
+    "European regulators are formalizing defensive frameworks specifically for AI-enabled threats, moving beyond general cybersecurity guidance.",
+    "Open-source security disclosure channels remain critical infrastructure for coordinated vulnerability communication across the ecosystem."
+  ],
+  "stats": {
+    "total_links": 9,
+    "most_linked_domains": [
+      "github.com",
+      "csa.gov.sg",
+      "openwall.com"
+    ],
+    "activity_by_hour": {
+      "00": 0,
+      "01": 0,
+      "02": 1,
+      "03": 1,
+      "04": 0,
+      "05": 0,
+      "06": 0,
+      "07": 0,
+      "08": 0,
+      "09": 0,
+      "10": 1,
+      "11": 2,
+      "12": 0,
+      "13": 0,
+      "14": 1,
+      "15": 3,
+      "16": 0,
+      "17": 0,
+      "18": 1,
+      "19": 0,
+      "20": 0,
+      "21": 2,
+      "22": 0,
+      "23": 0
+    }
+  },
+  "total_messages": 12
+}
