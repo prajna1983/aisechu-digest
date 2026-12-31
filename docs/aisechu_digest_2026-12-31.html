@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AISecHub Daily Digest — Thursday, December 31 2026</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3250;
+      --accent: #6c63ff;
+      --accent2: #00d4aa;
+      --accent3: #ff6584;
+      --text: #e8eaf6;
+      --muted: #8892b0;
+      --link: #79c0ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: linear-gradient(135deg, #1a1d27 0%, #0f1117 60%, #0d1b2e 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0 24px;
+      text-align: center;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .channel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.4);
+      border-radius: 24px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+    .channel-badge:hover { background: rgba(108,99,255,0.25); }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #e8eaf6 30%, #6c63ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent2);
+      display: block;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    .main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin: 40px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Charts row ── */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 680px) { .charts-row { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .chart-card h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .chart-wrap { position: relative; height: 220px; }
+
+    /* ── Insights ── */
+    .insights-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .insight-item {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── Category cards ── */
+    .categories-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .cat-card:hover { border-color: var(--accent); }
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-emoji {
+      font-size: 22px;
+      width: 40px;
+      height: 40px;
+      background: var(--surface2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cat-name { font-size: 16px; font-weight: 600; }
+    .cat-count {
+      margin-left: auto;
+      background: rgba(108,99,255,0.2);
+      color: var(--accent);
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .cat-summary {
+      padding: 14px 24px 10px;
+      font-size: 14px;
+      color: #b0bcd4;
+      line-height: 1.65;
+    }
+    .cat-items {
+      padding: 10px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .item-card {
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .item-card:hover { border-color: var(--border); }
+    .item-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .item-title a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .item-title a:hover { text-decoration: underline; }
+    .item-detail {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tag {
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+    }
+
+    /* ── Domains ── */
+    .domain-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .domain-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: var(--accent2);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="channel-badge" href="https://t.me/AISecHub" target="_blank">
+      ✈️ t.me/AISecHub
+    </a>
+    <h1>AISecHub Daily Digest</h1>
+    <p class="subtitle">Thursday, December 31 2026 &nbsp;·&nbsp; Last 24 hours &nbsp;·&nbsp; Powered by Claude</p>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-card">
+    <span class="stat-value">22</span>
+    <span class="stat-label">Messages</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">7</span>
+    <span class="stat-label">Categories</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">17</span>
+    <span class="stat-label">Links Shared</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">5</span>
+    <span class="stat-label">Key Insights</span>
+  </div>
+</div>
+
+<main class="main">
+
+  <div class="section-title">📊 Activity & Distribution</div>
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3>Messages by Category</h3>
+      <div class="chart-wrap">
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Posting Activity (SGT hour)</h3>
+      <div class="chart-wrap">
+        <canvas id="activityChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">💡 Top Insights</div>
+  <div class="insights-list">
+    <div class="insight-item">🔹 AI agent security is emerging as a critical attack surface, with multiple talks and research focusing on exploiting AI shopping assistants, health agents, and desktop applications.</div>
+<div class="insight-item">🔹 The convergence of LLMs and exploit development is maturing, as evidenced by Phrack's coverage of kernel exploitation assisted by language models.</div>
+<div class="insight-item">🔹 Post-quantum cryptography transition is accelerating with coordinated USG messaging from both NSA and NIST, signaling imminent compliance requirements.</div>
+<div class="insight-item">🔹 Reverse engineering of commercial AI applications (Claude Desktop) reveals the security measures vendors are implementing to protect against abuse and fraud.</div>
+<div class="insight-item">🔹 Privacy versus encryption theater continues to be exposed, with WhatsApp metadata collection analysis demonstrating that E2EE alone does not guarantee user privacy.</div>
+  </div>
+
+  <div class="section-title">📂 Categories</div>
+  <div class="categories-grid">
+    
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🤖</div>
+        <div class="cat-name">AI & ML Security</div>
+        <div class="cat-count">6 msgs</div>
+      </div>
+      <div class="cat-summary">This period saw significant focus on AI system vulnerabilities, including a Black Hat presentation on hacking a major US retailer's AI shopping assistant and a jailbreak proxy tool for DeepSeek. Google published details on unauthorized exfiltration testing for AI systems, highlighting growing concerns around AI agent security boundaries.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://awesomecybersecurityconferences.com/talk/36eLVsqES1c" target="_blank" rel="noopener">Hacking AI Shopping Assistant at Top US Retailer ↗</a></div>
+          <div class="item-detail">Black Hat USA 2026 talk revealing vulnerabilities in a major retailer's AI shopping assistant, demonstrating real-world AI agent exploitation.</div>
+          <div class='item-tags'><span class="tag">AI agents</span><span class="tag">retail</span><span class="tag">Black Hat</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://github.com/wellmade-play/deepseek-jailbreak-proxy" target="_blank" rel="noopener">DeepSeek Jailbreak Proxy Released ↗</a></div>
+          <div class="item-detail">GitHub repository providing a proxy tool designed to bypass DeepSeek model restrictions and safety guardrails.</div>
+          <div class='item-tags'><span class="tag">jailbreak</span><span class="tag">DeepSeek</span><span class="tag">LLM security</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">Google Unauthorized Exfiltration Testing Environment ↗</a></div>
+          <div class="item-detail">Google details their approach to testing AI systems for unauthorized data exfiltration vulnerabilities in production environments.</div>
+          <div class='item-tags'><span class="tag">Google</span><span class="tag">AI safety</span><span class="tag">testing</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://reinsec.io/blog/amazon-health-ai-agent-research/" target="_blank" rel="noopener">Amazon Health AI Agent Security Research ↗</a></div>
+          <div class="item-detail">Security research examining vulnerabilities in Amazon's health-focused AI agent implementation.</div>
+          <div class='item-tags'><span class="tag">Amazon</span><span class="tag">healthcare AI</span><span class="tag">agent security</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🔓</div>
+        <div class="cat-name">Cybersecurity Vulnerabilities & Exploits</div>
+        <div class="cat-count">2 msgs</div>
+      </div>
+      <div class="cat-summary">Kernel exploit development is evolving with LLM assistance as documented in a Phrack article. A critical glibc local privilege escalation vulnerability was disclosed, representing a significant threat to Linux systems.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://phrack.org/issues/73/a-journey-into-kernel-exploit-development-in-the-llm-era" target="_blank" rel="noopener">Kernel Exploit Development in the LLM Era ↗</a></div>
+          <div class="item-detail">Phrack issue 73 explores how LLMs are transforming kernel exploit development methodologies and techniques.</div>
+          <div class='item-tags'><span class="tag">Phrack</span><span class="tag">kernel</span><span class="tag">LLM</span><span class="tag">exploit dev</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://wakefield.co/research/glibc-local-privilege-escalation" target="_blank" rel="noopener">glibc Local Privilege Escalation ↗</a></div>
+          <div class="item-detail">New research reveals a local privilege escalation vulnerability in glibc affecting Linux systems.</div>
+          <div class='item-tags'><span class="tag">glibc</span><span class="tag">Linux</span><span class="tag">LPE</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🔬</div>
+        <div class="cat-name">Reverse Engineering & Analysis</div>
+        <div class="cat-count">2 msgs</div>
+      </div>
+      <div class="cat-summary">Security researchers are actively reverse engineering AI desktop applications. Objective-See published detailed analysis of Claude Desktop's anti-fraud mechanisms on macOS, with additional technical commentary from Symbolic Software.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://objective-see.org/blog/blog_0x8B.html" target="_blank" rel="noopener">Claude Desktop Anti-Fraud Code Analysis ↗</a></div>
+          <div class="item-detail">Objective-See's 'Umber Finch' research reverse engineers the anti-fraud protections built into Anthropic's Claude Desktop application on macOS.</div>
+          <div class='item-tags'><span class="tag">Claude</span><span class="tag">macOS</span><span class="tag">reverse engineering</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://symbolic.software/blog/2026-12-29-umber-finch/" target="_blank" rel="noopener">Umber Finch Technical Deep-Dive ↗</a></div>
+          <div class="item-detail">Symbolic Software provides additional technical analysis on the Claude Desktop security mechanisms.</div>
+          <div class='item-tags'><span class="tag">Anthropic</span><span class="tag">analysis</span><span class="tag">desktop security</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">🔐</div>
+        <div class="cat-name">Cryptography & Post-Quantum</div>
+        <div class="cat-count">2 msgs</div>
+      </div>
+      <div class="cat-summary">The US government is accelerating post-quantum cryptography transition efforts. NSA released a follow-up joint statement on PQC, while NIST published updated cryptographic transition timelines, signaling urgency in quantum-resistant migration.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/" target="_blank" rel="noopener">NSA Post-Quantum Cryptography Joint Statement ↗</a></div>
+          <div class="item-detail">USG follow-up joint statement emphasizing the importance and timeline for post-quantum cryptography adoption across federal systems.</div>
+          <div class='item-tags'><span class="tag">NSA</span><span class="tag">PQC</span><span class="tag">federal</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://csrc.nist.gov/projects/crypto-transitions/timelines" target="_blank" rel="noopener">NIST Crypto Transition Timelines ↗</a></div>
+          <div class="item-detail">NIST publishes official timelines for cryptographic algorithm transitions, providing roadmap for organizations planning migrations.</div>
+          <div class='item-tags'><span class="tag">NIST</span><span class="tag">cryptography</span><span class="tag">compliance</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">📱</div>
+        <div class="cat-name">Privacy & Messaging Security</div>
+        <div class="cat-count">1 msgs</div>
+      </div>
+      <div class="cat-summary">Research highlights how WhatsApp's metadata collection practices may undermine the privacy guarantees of end-to-end encryption, raising concerns about the gap between marketed security and actual privacy protection.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://symbolic.software/blog/2026-12-30-whatsapp/" target="_blank" rel="noopener">WhatsApp Metadata Undermines E2E Encryption ↗</a></div>
+          <div class="item-detail">Analysis reveals how WhatsApp's extensive metadata collection compromises user privacy despite end-to-end encryption of message content.</div>
+          <div class='item-tags'><span class="tag">WhatsApp</span><span class="tag">metadata</span><span class="tag">privacy</span><span class="tag">E2EE</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">📰</div>
+        <div class="cat-name">Industry News & Policy</div>
+        <div class="cat-count">3 msgs</div>
+      </div>
+      <div class="cat-summary">Jensen Huang discussed the role of affordable AI models in cyber defense, while the White House released the 2026 National Space Security Strategy. The cybersecurity conference community also highlighted top speakers for 2026.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title"><a href="https://www.ibtimes.com.au/jensen-huang-cheap-ai-models-cyber-defence-1881992" target="_blank" rel="noopener">Jensen Huang on Cheap AI for Cyber Defense ↗</a></div>
+          <div class="item-detail">NVIDIA CEO discusses how cost-effective AI models can democratize cybersecurity defense capabilities.</div>
+          <div class='item-tags'><span class="tag">NVIDIA</span><span class="tag">AI</span><span class="tag">cyber defense</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/National-Space-Security-Strategy-2026.pdf" target="_blank" rel="noopener">National Space Security Strategy 2026 ↗</a></div>
+          <div class="item-detail">White House releases comprehensive national strategy document addressing security challenges in the space domain.</div>
+          <div class='item-tags'><span class="tag">policy</span><span class="tag">space</span><span class="tag">national security</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-title"><a href="https://awesomecybersecurityconferences.com/blog/top-10-cybersecurity-conference-speakers-2026" target="_blank" rel="noopener">Top 20 Cybersecurity Conference Speakers 2026 ↗</a></div>
+          <div class="item-detail">Compilation of the most influential and sought-after speakers in the cybersecurity conference circuit for 2026.</div>
+          <div class='item-tags'><span class="tag">conferences</span><span class="tag">community</span><span class="tag">speakers</span></div>
+        </div></div>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-header">
+        <div class="cat-emoji">💬</div>
+        <div class="cat-name">Miscellaneous</div>
+        <div class="cat-count">6 msgs</div>
+      </div>
+      <div class="cat-summary">Several reaction posts and brief comments including references to Palantir CISO commentary. Some messages contained only emoji reactions or were empty.</div>
+      <div class="cat-items">
+        <div class="item-card">
+          <div class="item-title">Palantir CISO Commentary</div>
+          <div class="item-detail">Brief reference to content authored by Palantir's Chief Information Security Officer.</div>
+          <div class='item-tags'><span class="tag">Palantir</span><span class="tag">CISO</span></div>
+        </div></div>
+    </div>
+  </div>
+
+  
+    <div class="section-title">🌐 Most-Referenced Domains</div>
+    <div class="domain-chips"><span class="domain-chip">🔗 blog.google</span><span class="domain-chip">🔗 symbolic.software</span><span class="domain-chip">🔗 awesomecybersecurityconferences.com</span></div>
+
+</main>
+
+<footer>
+  Generated 2026-12-31 11:18 SGT &nbsp;·&nbsp; Source: <a href="https://t.me/AISecHub" style="color:var(--link)">AISecHub</a> on Telegram
+</footer>
+
+<script>
+const PALETTE = [
+  "#6c63ff","#00d4aa","#ff6584","#ffd166","#06d6a0",
+  "#118ab2","#ef476f","#ffc43d","#1b998b","#e9c46a"
+];
+
+// Category distribution chart
+const catData = {"labels": ["AI & ML Security", "Cybersecurity Vulnerabilities & Exploits", "Reverse Engineering & Analysis", "Cryptography & Post-Quantum", "Privacy & Messaging Security", "Industry News & Policy", "Miscellaneous"], "values": [6, 2, 2, 2, 1, 3, 6]};
+new Chart(document.getElementById("categoryChart"), {
+  type: "doughnut",
+  data: {
+    labels: catData.labels,
+    datasets: [{
+      data: catData.values,
+      backgroundColor: PALETTE.slice(0, catData.labels.length),
+      borderWidth: 2,
+      borderColor: "#1a1d27",
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: "right",
+        labels: { color: "#8892b0", font: { size: 11 }, boxWidth: 12, padding: 10 }
+      }
+    }
+  }
+});
+
+// Activity by hour chart
+const actData = {"hours": ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23"], "counts": [0, 1, 1, 3, 0, 0, 0, 1, 0, 2, 2, 2, 0, 3, 2, 0, 1, 0, 0, 0, 1, 1, 0, 0]};
+new Chart(document.getElementById("activityChart"), {
+  type: "bar",
+  data: {
+    labels: actData.hours,
+    datasets: [{
+      label: "Messages",
+      data: actData.counts,
+      backgroundColor: "rgba(108,99,255,0.7)",
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: "#8892b0", font: { size: 10 } }, grid: { color: "#2e3250" } },
+      y: { ticks: { color: "#8892b0", font: { size: 10 }, stepSize: 1 }, grid: { color: "#2e3250" } }
+    }
+  }
+});
+</script>
+</body>
+</html>
